@@ -1,6 +1,6 @@
 # AGENTS.md — Wella Flow
 
-Revisão inicial: 2026-12-11.
+Revisão: 2026-12-11 — inclui separação de ambientes.
 
 Estas instruções orientam agentes de desenvolvimento (ChatGPT, Codex e outros colaboradores autorizados) neste repositório. Leia também README.md e CONTRIBUTING.md, além de instruções específicas do diretório em que trabalhar. O responsável pelo projeto decide prioridades, escopo e aprova mudanças relevantes.
 
@@ -42,14 +42,26 @@ Em um conector remoto, consulte os refs e commits disponíveis; o estado local p
 - Não use reset --hard, clean, force-push, exclusão de branches, sobrescrita de arquivos locais ou descarte de mudanças alheias sem autorização explícita. Não faça stash automático.
 - Se houver divergência, alterações concorrentes nos mesmos arquivos ou base incerta, preserve o trabalho e informe o bloqueio. Só sincronize por fast-forward quando aplicável e seguro; merges/rebases conflitantes exigem revisão.
 
-## 4. Execução local e nuvem
+## 4. Separação obrigatória de desenvolvimento, testes e produção
+
+- `tarefa/*`: branches de implementação, partindo de uma base identificada e adequada à tarefa.
+- `testes/*`: área de experimentação, integração, prévias e homologação. Para o catálogo, verificar primeiro a branch existente `testes/frontend` e sua correspondência com a versão local aprovada para testes; não criar uma nova branch ou prévia concorrente sem necessidade.
+- `main`: referência estável destinada a produção. Não desenvolver funcionalidades, experimentar layouts ou executar testes destrutivos diretamente nela. A existência da branch não comprova que haja implantação em produção.
+- Antes de trabalhar, identificar explicitamente tanto a branch/SHA quanto o ambiente de execução e sua finalidade (desenvolvimento, testes/homologação ou produção). Uma branch Git, um workspace, uma prévia e um ambiente implantado são coisas distintas.
+- Manter uma área de teste isolada, identificada e acessível para revisão conjunta quando possível. Associar cada prévia ao repositório, branch e commit testado; reutilizar a área de teste correta e evitar prévias concorrentes sem justificativa. Não apontar a prévia de testes para serviços, dados, credenciais ou destinos de envio de produção.
+- Validar alterações funcionais primeiro em desenvolvimento e depois na área de testes/homologação, com dados sintéticos ou isolados. Registrar a evidência e o SHA aprovado. Se houver mudanças após aprovação, revalidar o que foi afetado.
+- Promover apenas as alterações homologadas e aprovadas pelo responsável por meio de PR para main, conferindo diff, CI e conflitos. Não promover indiscriminadamente todos os experimentos de uma branch de testes. Merge em main e deploy em produção são ações distintas; não realizar nenhum deles sem autorização.
+- Mudanças exclusivamente documentais podem seguir revisão em branch de tarefa e PR para main sem homologação funcional da aplicação, desde que o diff comprove que não há alteração de comportamento.
+- Se a área de testes, a branch correta ou seu isolamento não estiverem confirmados, registrar o bloqueio e não usar produção como alternativa. A topologia de implantação, a proteção de branches e os ambientes separados precisam ser configurados e validados antes de serem considerados operacionais.
+
+## 5. Execução local e nuvem
 
 - Use GitHub Actions, inclusive um runner local autorizado, somente quando disponível, com escopo e permissões compatíveis. Confirme repositório, identidade/labels e estado do runner antes de executar.
 - Uma sessão Cloud ou um conector GitHub não implica acesso ao Acer, ao cofre Obsidian ou a arquivos não versionados. Não afirme ter executado comandos locais sem logs ou evidências.
 - Não exponha um runner local a código não confiável de PRs públicos. Não publique credenciais, caminhos privados, dados do salão ou logs sensíveis neste repositório.
 - Não altere configurações do sistema, permissões, credenciais, serviços, workflows ou infraestrutura fora da tarefa autorizada.
 
-## 5. Desenvolvimento e qualidade
+## 6. Desenvolvimento e qualidade
 
 - Faça alterações pequenas, focadas e compatíveis com a arquitetura existente. Reutilize o que já funciona; não refatore tudo sem necessidade.
 - No catálogo, preserve decisões visuais aprovadas; valide desktop e mobile quando a mudança afetar a interface. Não modifique uma plataforma sem verificar efeitos na outra.
@@ -58,7 +70,7 @@ Em um conector remoto, consulte os refs e commits disponíveis; o estado local p
 - Não execute coleta que sobrescreva dados brutos ou integração que altere dados externos sem autorização para esse efeito.
 - Explique riscos, alternativas e decisões importantes. Em atividades de estudo, ajude o responsável a entender a lógica; em tarefas delegadas, implemente dentro do escopo.
 
-## 6. Validação e entrega
+## 7. Validação e entrega
 
 - Confira git diff e git status; execute verificações pertinentes da branch conforme README.md e CONTRIBUTING.md. Não invente comandos ou suites inexistentes.
 - Para Python, quando aplicável: pip check, main.py doctor, compileall e benchmark sintético documentado. O benchmark não valida coleta HTTP nem qualidade do tratamento.
@@ -67,11 +79,11 @@ Em um conector remoto, consulte os refs e commits disponíveis; o estado local p
 - Registre apenas os arquivos necessários. Faça commit/push no escopo autorizado e abra PR para main conforme CONTRIBUTING.md. Não faça merge, publicação ou deploy sem autorização.
 - Não declare a tarefa concluída quando critérios relevantes ainda não foram verificados.
 
-## 7. Continuidade entre agentes
+## 8. Continuidade entre agentes
 
 Ao encerrar uma tarefa ou transferir trabalho, registre na issue/PR ou documentação pertinente, sem dados privados:
 
-- Objetivo, ambiente, branch e SHA de referência.
+- Objetivo, ambiente, finalidade (desenvolvimento/testes/produção), branch e SHA de referência; link da prévia de testes e SHA homologado, quando aplicável.
 - Arquivos alterados e decisões tomadas.
 - Testes realizados e resultados; itens não validados.
 - Bloqueios, pendências e próximo passo concreto.
