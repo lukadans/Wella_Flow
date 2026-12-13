@@ -1,0 +1,37 @@
+name: Previa Wella Flow (homologacao)
+on:
+  push:
+    branches: [testes/frontend]
+    paths:
+      - 'docs/testes/**'
+      - '.github/workflows/frontend-preview.yml'
+permissions:
+  contents: read
+concurrency:
+  group: wella-frontend-preview
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar arquivos da demonstracao
+        run: |
+          test -s docs/testes/index.html
+          test -s docs/testes/visualizacao-celular.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/testes
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar somente homologacao
+        id: deployment
+        uses: actions/deploy-pages@v4
