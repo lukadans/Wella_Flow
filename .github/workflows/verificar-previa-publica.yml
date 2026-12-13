@@ -40,3 +40,39 @@ jobs:
           curl --fail --silent --show-error --location --max-time 20 -o /tmp/wella-wrapper.html "$base/visualizacao-celular.html?verify=$GITHUB_SHA"
           cmp -s docs/testes/visualizacao-celular.html /tmp/wella-wrapper.html && echo 'WRAPPER_MATCH=YES' || echo 'WRAPPER_MATCH=NO'
           exit "$failures"
+      - name: Inspecionar estilos reais no navegador
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$CHROME_PATH" ]; then npx playwright install chromium; fi
+          node <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
+            try{
+              for(const mode of ['wrapper','mobile','desktop']){
+                const page=await browser.newPage({viewport:mode==='mobile'?{width:390,height:844}:{width:1280,height:900},reducedMotion:'reduce'});
+                await page.goto('https://lukadans.github.io/Wella_Flow/'+(mode==='wrapper'?'visualizacao-celular.html':'index.html')+'?verify='+process.env.GITHUB_SHA,{waitUntil:'domcontentloaded'});
+                const view=mode==='wrapper'?page.frameLocator('iframe[title="Wella Flow em largura de celular"]'):page;
+                await view.locator('.product .add').first().click({timeout:15000});
+                if(mode==='desktop')await view.locator('.page-header .draft-button').first().click({timeout:15000});
+                else await view.locator('.mobile-order-rail-preview__toggle').click({timeout:15000});
+                const q=view.locator('dialog[open] .draft-product-card .quantity').first();
+                await q.waitFor({state:'visible',timeout:15000});
+                const inspect=()=>q.evaluate(el=>{const c=el.closest('.draft-product-card');const b=el.querySelector('.icon-button:last-child');const st=getComputedStyle(el),cs=getComputedStyle(c);return {width:innerWidth,design:document.documentElement.dataset.design,theme:document.documentElement.dataset.theme,border:st.borderColor,borderWidth:st.borderWidth,shadow:st.boxShadow,cardBorder:cs.borderColor,cardShadow:cs.boxShadow,buttonBorder:getComputedStyle(b).borderColor,quantity:el.querySelector('input').value}});
+                console.log('BEFORE '+mode+' '+JSON.stringify(await inspect()));
+                await q.locator('.icon-button').last().click();
+                await page.waitForTimeout(250);
+                console.log('AFTER '+mode+' '+JSON.stringify(await inspect()));
+                if(mode!=='desktop'){
+                  const a=await inspect();
+                  if(a.width>760||a.borderWidth!=='1px'||a.shadow!=='none'||a.quantity!=='2')throw new Error('Unexpected mobile result '+JSON.stringify(a));
+                }
+                await page.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
