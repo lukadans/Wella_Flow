@@ -1,0 +1,42 @@
+name: Verificar previa publica
+on:
+  push:
+    branches: [testes/frontend]
+    paths:
+      - '.github/workflows/verificar-previa-publica.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparar HTML publico com homologacao
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://lukadans.github.io/Wella_Flow
+          expected=$(git hash-object docs/testes/index.html)
+          echo "EXPECTED=$expected"
+          failures=0
+          for url in "$base/" "$base/index.html?verify=$GITHUB_SHA" "$base/?rev=eebf8d0"; do
+            echo "URL=$url"
+            if curl --fail --silent --show-error --location --max-time 20 -H 'Cache-Control: no-cache' -o /tmp/wella-check.html -w 'HTTP=%{http_code} FINAL=%{url_effective}\n' "$url"; then
+              actual=$(git hash-object /tmp/wella-check.html)
+              echo "ACTUAL=$actual"
+              if cmp -s docs/testes/index.html /tmp/wella-check.html; then
+                echo "EXACT_MATCH=YES"
+              elif diff --strip-trailing-cr -q docs/testes/index.html /tmp/wella-check.html >/dev/null; then
+                echo "MATCH_EXCEPT_LINE_ENDINGS=YES"
+              else
+                echo "EXACT_MATCH=NO"
+                failures=1
+              fi
+              grep -q 'border:1px solid var(--champagne,#f3e5c9)!important' /tmp/wella-check.html && echo 'LATEST_BORDER=YES' || echo 'LATEST_BORDER=NO'
+            else
+              failures=1
+            fi
+          done
+          curl --fail --silent --show-error --location --max-time 20 -o /tmp/wella-wrapper.html "$base/visualizacao-celular.html?verify=$GITHUB_SHA"
+          cmp -s docs/testes/visualizacao-celular.html /tmp/wella-wrapper.html && echo 'WRAPPER_MATCH=YES' || echo 'WRAPPER_MATCH=NO'
+          exit "$failures"
