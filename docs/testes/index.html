@@ -1599,9 +1599,23 @@ body.wella-auth-locked .mobile-order-rail-preview{display:none!important}
 /* wella-quantity-white-gold-mobile */
 @media (max-width:760px) {
   .draft-product-card .quantity {
-    border:1px solid rgba(232,225,211,.62)!important;
+    border:1px solid var(--champagne,#f3e5c9)!important;
     box-shadow:none!important;
     transition:border-color .18s ease,box-shadow .18s ease;
+  }
+  .draft-product-card:has(.quantity:focus-within) {
+    border-color:var(--border)!important;
+    box-shadow:0 5px 14px #0002;
+  }
+  .draft-product-card .quantity .icon-button {
+    border-color:transparent!important;
+    background:transparent;
+    width:34px!important;
+    color:var(--champagne,#f3e5c9);
+  }
+  .draft-product-card .quantity .icon-button:focus-visible {
+    outline:1px solid var(--champagne,#f3e5c9);
+    outline-offset:-2px;
   }
   .draft-product-card .quantity .cart-quantity-input {
     background:transparent!important;
@@ -1615,19 +1629,20 @@ body.wella-auth-locked .mobile-order-rail-preview{display:none!important}
     caret-color:currentColor;
   }
   .draft-product-card .quantity .cart-quantity-input:focus {
-    border-bottom-color:#d9c7a4!important;
+    border-bottom-color:var(--champagne,#f3e5c9)!important;
   }
-  .draft-product-card .quantity:has(.cart-quantity-input:focus) {
-    border-color:rgba(242,236,222,.95)!important;
+  .draft-product-card .quantity:focus-within {
+    border-color:var(--champagne,#f3e5c9)!important;
     box-shadow:none!important;
   }
-  html[data-theme="light"] .draft-product-card .quantity {
+  html[data-theme="light"]:not([data-design=glass]) .draft-product-card .quantity {
     border-color:rgba(145,135,115,.65)!important;
   }
-  html[data-theme="light"] .draft-product-card .quantity .cart-quantity-input:focus {
+  html[data-theme="light"]:not([data-design=glass]) .draft-product-card .quantity .icon-button {color:var(--text)}
+  html[data-theme="light"]:not([data-design=glass]) .draft-product-card .quantity .cart-quantity-input:focus {
     border-bottom-color:#8e7450!important;
   }
-  html[data-theme="light"] .draft-product-card .quantity:has(.cart-quantity-input:focus) {
+  html[data-theme="light"]:not([data-design=glass]) .draft-product-card .quantity:focus-within {
     border-color:rgba(120,110,91,.85)!important;
   }
 }
