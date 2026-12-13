@@ -1164,7 +1164,7 @@ dialog[aria-labelledby="draft-title"] .draft:has(.draft-items)>.field textarea {
     box-sizing:border-box!important;
     z-index:19!important;
     display:grid!important;
-    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
     align-items:stretch!important;
     justify-content:stretch!important;
     gap:3px!important;
@@ -1225,7 +1225,8 @@ dialog[aria-labelledby="draft-title"] .draft:has(.draft-items)>.field textarea {
   html[data-design] main {
     padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;
   }
-  .mobile-order-rail-preview {display:none!important}
+  body:not(.wella-auth-locked) .mobile-order-rail-preview {display:flex!important}
+  html[data-design] main .page-header .floating-links .draft-button {display:none!important}
   html[data-design] main .page-header .floating-links .draft-button {
     color:var(--champagne)!important;
     background:#f3e5c90c!important;
