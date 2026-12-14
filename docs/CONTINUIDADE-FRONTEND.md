@@ -1,29 +1,32 @@
-# Continuidade — homologação do frontend Wella Flow
+# Wella Flow · Homologação do frontend
 
-Atualização: 14/12/2026. Ambiente: homologação, branch `testes/frontend`. Referência do aplicativo: `c978ad32`; publicação da prévia: `807ae63d97dcbb58bc7f1ef1f41b445d1fc8eea4`. Endereço fixo: https://lukadans.github.io/Wella_Flow/visualizacao-celular.html . Não promover para main sem aprovação.
+## Retomada
 
-## Fluxo de revisão confirmado
+**14/12/2026 · Conferir pedidos · Em validação.** Priorizar o desktop e preservar a experiência móvel aprovada. Usar [a mesma prévia](https://lukadans.github.io/Wella_Flow/) nos dois dispositivos. A moldura de celular exibe o [mesmo aplicativo](testes/index.html).
 
-- Profissional envia pedido para análise da superior; situação interna: Pendente de análise; rótulo ao profissional: Pedido em análise.
-- Enquanto aguarda decisão, pode solicitar revisão (descrição opcional). O pedido original não é alterado. Durante a solicitação pendente: Solicitação de mudança em análise; impedir solicitação duplicada.
-- Superior autoriza ou recusa a mudança. Ao autorizar, situação Em revisão; profissional recebe Revisão aprovada e pode abrir o carrinho da revisão. Pedido sai de Conferir pedidos durante a edição.
-- O carrinho carrega os itens e observações do pedido. Ao reenviar, o mesmo número retorna à fila, com histórico e versão anterior preservados.
-- Aprovar o pedido encerra a possibilidade de revisão pelo profissional. Não existe etapa adicional de registrar encaminhamento no protótipo; aprovação não executa envio real ao fornecedor.
-- Copiar para o carrinho reaproveita itens para um novo pedido, sem alterar o original. Preservar o fluxo de ajustes solicitados pela superior como assunto a validar separadamente.
+**Próxima decisão** — Como o profissional corrige um pedido devolvido pela superior?
 
-## Estado de validação
+1. Enviar um pedido de demonstração. Em **Conferir pedidos**, preencher a nota e selecionar **Solicitar ajuste**.
+2. Em **Meus pedidos**, conferir a justificativa. A revisão fica desabilitada.
+3. Usar **Copiar para o carrinho** e enviar. Surge outro número. Após recarregar, o original permanece em **Ajuste solicitado**.
 
-- Dois botões em Meus pedidos confirmados visualmente pelo responsável; formulário de solicitação aberto com sucesso em pedido elegível.
-- Botão Enviar solicitação atualizado com degradê em ouro branco e brilho suave, visual considerado aceitável.
-- Verificações e publicação da referência acima concluídas com sucesso. Não houve validação independente no navegador nesta sessão.
-- Código confirma retirada da fila em Em revisão e retorno após reenvio com mesmo número. O responsável identificou possível erro de fluxo, ainda não especificado. Próximo passo: identificar a divergência concreta e testar a jornada completa sem modificar outras regras ou o layout.
-- Estado local do Acer e sincronização com Obsidian não verificados.
+**Proposta para aprovação** — Permitir que o profissional corrija o original e reenvie com o mesmo número, preservando justificativa e versão anterior. Deve voltar uma única entrada à fila. Copiar continua criando um pedido independente.
 
+## O que funciona hoje
 
-## Diretriz aprovada de responsividade — 14/12/2026
+| Ação | Resultado verificado |
+| --- | --- |
+| Profissional solicita revisão | Enquanto aguarda análise, pode pedir uma mudança com descrição opcional. O original permanece intacto. Nova solicitação e decisão sobre o pedido ficam bloqueadas até a resposta. |
+| Superior responde à revisão | Autorizar retira o pedido da fila durante a edição. O carrinho recupera itens e notas. Reenviar devolve o mesmo número com histórico. Recusar a mudança mantém o pedido em análise. |
+| Superior solicita ajuste | A nota é obrigatória. Falta um caminho para corrigir o original. |
+| Superior decide o pedido | Cancelar a recusa preserva o pedido. Confirmar registra **Recusado**. Aprovar encerra a revisão pelo profissional. A simulação não envia ao fornecedor. |
 
-- Uma única aplicação responsiva, uma base de código e um endereço estável de homologação para desktop e celular. Não criar implementações independentes por dispositivo; prévias, se necessárias, devem consumir a mesma aplicação.
-- Priorizar a experiência desktop de Conferir pedidos, preservando a experiência mobile já aprovada e as regras de revisão acima. Validar ambos os tamanhos de tela antes de avançar.
-- O endereço mobile registrado acima é a referência histórica de teste, não uma autorização para duplicar a aplicação. Confirmar a arquitetura e a publicação antes de indicar o endereço definitivo compartilhado.
-- Conferir divergências entre tarefa/wella-frontend e testes/frontend antes de sincronizar. No Acer, verificar branch, HEAD e alterações locais; preservar trabalho não versionado e sincronizar somente quando seguro. Atualizar as notas existentes do Obsidian com estas decisões após verificar acesso real.
-- Implementação responsiva, publicação e sincronização local ainda não verificadas.
+## Evidência e conclusão
+
+- [Aplicação `5eecfe1`](https://github.com/lukadans/Wella_Flow/commit/5eecfe1013e14d8a3bd5d3e9e3397076ed98f1e9) · [Prévia publicada](https://github.com/lukadans/Wella_Flow/actions/runs/49349498064) · [Verificações Python concluídas](https://github.com/lukadans/Wella_Flow/actions/runs/49349498198).
+- Chromium 141 isolado com pedidos fictícios em 1440 × 1000 (mouse) e 390 × 844 (toque simulado). Verificados os comportamentos acima, filtros, busca por nome e número e, no desktop, avanço ao próximo pendente. O caso de ajuste ocorreu nos dois tamanhos.
+- Para fechar, validar a solução escolhida nos dois tamanhos e registrar a avaliação visual da versão publicada. O teste em aparelho físico continua pendente.
+
+## Como continuar
+
+Consultar [AGENTS.md](../AGENTS.md) e conferir o último commit do HTML em `testes/frontend`. Comparar com `tarefa/wella-frontend` antes de integrar mudanças. Se o HTML mudou, repetir os testes afetados. Atualizar a retomada, a evidência e o que falta neste arquivo. O Git guarda a cronologia. Aprovação visual, integração em `main` e produção são decisões separadas.
