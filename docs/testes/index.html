@@ -78,13 +78,13 @@ function OrderCard({order, review, onDecision, onRepeat, onChange, onRevise}) {
     !review && order.status==="Em revisão" && el("div",{className:"note"},
       el("p",null,"Já pode fazer alterações em seu pedido."),
       el("button",{type:"button",className:"primary",onClick:()=>onRevise(order)},"Abrir carrinho da revisão")),
-    review && change?.status==="aguardando autorização" && el("div",{className:"actions"},
+    review && change?.status==="aguardando autorização" && el("div",{className:"actions review-decision-actions"},
       el("button",{type:"button",className:"primary",onClick:()=>onChange(order.number,"approve")},"Autorizar mudança"),
-      el("button",{type:"button",className:"secondary",onClick:()=>onChange(order.number,"reject")},"Recusar mudança")),
+      el("button",{type:"button",className:"secondary review-danger",onClick:()=>onChange(order.number,"reject")},"Recusar mudança")),
     review && order.status===Do && el(z.Fragment,null,
       el("label",{className:"field"},"Nota da conferência",el("textarea",{value:note,onChange:event=>setNote(event.target.value),rows:2,maxLength:500})),
-      el("div",{className:"actions"},[["Aprovado","Aprovar"],["Ajuste solicitado","Solicitar ajuste"],["Recusado","Recusar"]].map(([value,label])=>
-        el("button",{type:"button",className:value==="Aprovado"?"primary":"secondary",key:value,
+      el("div",{className:"actions review-decision-actions"},[["Aprovado","Aprovar"],["Ajuste solicitado","Solicitar ajuste"],["Recusado","Recusar"]].map(([value,label])=>
+        el("button",{type:"button",className:value==="Aprovado"?"primary":value==="Recusado"?"secondary review-danger":"secondary",key:value,
           disabled:change?.status==="aguardando autorização" || (value==="Ajuste solicitado" && !note.trim()),
           onClick:()=>onDecision(order.number,value,note.trim())},label)))),
     !review && order.status!=="Em revisão" && el("div",{className:"order-card-actions"},
@@ -1456,6 +1456,19 @@ body.wella-auth-locked .mobile-order-rail-preview{display:none!important}
     height:min(82dvh,520px)!important;
   }
 }
+</style>
+<style id="review-decision-polish">
+.review-decision-actions.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.review-decision-actions.actions button{flex:1 1 135px;min-height:44px;padding:10px 16px;border-radius:12px;font-weight:650;transition:filter .18s,transform .18s,box-shadow .18s}
+.review-decision-actions.actions .primary:not(:disabled){background:linear-gradient(125deg,#f5f1e7,#c5c8cf);color:#202630;border:1px solid #e5dfd1;box-shadow:0 3px 14px #ded9cc26}
+.review-decision-actions.actions .secondary:not(:disabled){background:#253345;color:#e1e9f4;border:1px solid #63768c}
+.review-decision-actions.actions .review-danger:not(:disabled){background:transparent;color:#e9a4a4;border:1px solid #965e64}
+.review-decision-actions.actions button:not(:disabled):hover{filter:brightness(1.12)}
+.review-decision-actions.actions button:not(:disabled):active{transform:scale(.98)}
+.review-decision-actions.actions button:focus-visible{outline:2px solid #c7d7ec;outline-offset:3px}
+.review-decision-actions.actions button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:480px){.review-decision-actions.actions button{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.review-decision-actions.actions button{transition:none}}
 </style>
 </head>
 <style id="wella-cart-compact-items">
