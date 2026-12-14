@@ -1629,6 +1629,12 @@ html[data-theme="light"] .order header .order-date {color:#806744}
 .order .order-card-actions .order-revision-button {background:rgba(232,221,200,.10);color:var(--champagne,#f3e5c9);border:1px solid color-mix(in srgb,var(--champagne,#f3e5c9) 65%,transparent)}
 .order .order-card-actions .order-revision-button:disabled {opacity:.45;cursor:not-allowed;box-shadow:none}
 html[data-theme="light"] .order .order-card-actions .order-revision-button {color:#806744;border-color:#b9a586;background:rgba(185,165,134,.10)}
+/* wella-revision-submit: visual refinement only */
+.order .order-revision-form button[type="submit"] {display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:46px;padding:10px 14px!important;border-radius:10px;border:1px solid color-mix(in srgb,var(--champagne,#f3e5c9) 72%,transparent);background:rgba(232,221,200,.16);color:var(--champagne,#f3e5c9);font-size:13px;font-weight:650;line-height:1.35;text-align:center;box-shadow:none;transition:background .15s,border-color .15s}
+.order .order-revision-form button[type="submit"]:hover:not(:disabled) {background:rgba(232,221,200,.25)}
+.order .order-revision-form button[type="submit"]:focus-visible {outline:2px solid var(--champagne,#f3e5c9);outline-offset:2px}
+html[data-theme="light"] .order .order-revision-form button[type="submit"] {color:#634d30;border-color:#b9a586;background:rgba(185,165,134,.22)}
+html[data-theme="light"] .order .order-revision-form button[type="submit"]:hover:not(:disabled) {background:rgba(185,165,134,.32)}
 /* wella-order-status: visual-only, customer and review orders */
 .order.order--status-integrated header {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-content:stretch;gap:10px}
 .order.order--status-integrated header>div {min-width:0}
