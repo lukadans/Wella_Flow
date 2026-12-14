@@ -1629,12 +1629,14 @@ html[data-theme="light"] .order header .order-date {color:#806744}
 .order .order-card-actions .order-revision-button {background:rgba(232,221,200,.10);color:var(--champagne,#f3e5c9);border:1px solid color-mix(in srgb,var(--champagne,#f3e5c9) 65%,transparent)}
 .order .order-card-actions .order-revision-button:disabled {opacity:.45;cursor:not-allowed;box-shadow:none}
 html[data-theme="light"] .order .order-card-actions .order-revision-button {color:#806744;border-color:#b9a586;background:rgba(185,165,134,.10)}
-/* wella-revision-submit: visual refinement only */
-.order .order-revision-form button[type="submit"] {display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:46px;padding:10px 14px!important;border-radius:10px;border:1px solid color-mix(in srgb,var(--champagne,#f3e5c9) 72%,transparent);background:rgba(232,221,200,.16);color:var(--champagne,#f3e5c9);font-size:13px;font-weight:650;line-height:1.35;text-align:center;box-shadow:none;transition:background .15s,border-color .15s}
-.order .order-revision-form button[type="submit"]:hover:not(:disabled) {background:rgba(232,221,200,.25)}
+/* wella-revision-submit: luminous white-gold primary action */
+.order .order-revision-form button[type="submit"] {display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:46px;padding:10px 14px!important;border-radius:10px;border:1px solid #f5e8d0;background:linear-gradient(135deg,#fff8ea 0%,#e9dcc4 52%,#d5c3a4 100%);color:#302b24;font-size:13px;font-weight:700;line-height:1.35;text-align:center;box-shadow:0 3px 12px rgba(238,222,192,.22),inset 0 1px 0 rgba(255,255,255,.75);transition:filter .15s,box-shadow .15s,transform .15s}
+.order .order-revision-form button[type="submit"]:hover:not(:disabled) {filter:brightness(1.06);box-shadow:0 4px 16px rgba(238,222,192,.33),inset 0 1px 0 rgba(255,255,255,.85)}
+.order .order-revision-form button[type="submit"]:active:not(:disabled) {transform:translateY(1px);box-shadow:0 1px 5px rgba(238,222,192,.16)}
 .order .order-revision-form button[type="submit"]:focus-visible {outline:2px solid var(--champagne,#f3e5c9);outline-offset:2px}
-html[data-theme="light"] .order .order-revision-form button[type="submit"] {color:#634d30;border-color:#b9a586;background:rgba(185,165,134,.22)}
-html[data-theme="light"] .order .order-revision-form button[type="submit"]:hover:not(:disabled) {background:rgba(185,165,134,.32)}
+html[data-theme="light"] .order .order-revision-form button[type="submit"] {color:#392d20;border-color:#b9a586;box-shadow:0 3px 10px rgba(105,81,48,.15),inset 0 1px 0 rgba(255,255,255,.8)}
+html[data-theme="light"] .order .order-revision-form button[type="submit"]:focus-visible {outline-color:#806744}
+@media(prefers-reduced-motion:reduce){.order .order-revision-form button[type="submit"]{transition:none}.order .order-revision-form button[type="submit"]:active:not(:disabled){transform:none}}
 /* wella-order-status: visual-only, customer and review orders */
 .order.order--status-integrated header {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-content:stretch;gap:10px}
 .order.order--status-integrated header>div {min-width:0}
