@@ -56,7 +56,7 @@ function OrderCard({order, review, onDecision, onRepeat, onChange, onRevise}) {
   const el=z.createElement;
   return el("article",{className:"order"},
     el("header",null,el("div",null,el("h2",null,"Pedido ",order.number),
-      el("p",null,j1.format(order.createdAt)," · ",order.items.reduce((sum,item)=>sum+item.quantity,0)," un.")),
+      el("p",null,el("span",{className:"order-date"},j1.format(order.createdAt))," · ",order.items.reduce((sum,item)=>sum+item.quantity,0)," un.")),
       el("span",{className:"status","data-status":status},status)),
     order.reviewNote && el("p",{className:"note"},"Nota da conferência · ",order.reviewNote),
     change && el("p",{className:"note"},"Mudança ",change.status," · ",change.note),
@@ -1578,6 +1578,8 @@ body.wella-auth-locked .mobile-order-rail-preview{display:none!important}
 }
 </style>
 <style id="wella-order-details">
+.order header .order-date {color:var(--champagne,#f3e5c9);font-weight:650}
+html[data-theme="light"] .order header .order-date {color:#806744}
 .order .status {display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;max-width:100%;white-space:normal;text-align:center;font-weight:750;line-height:1.25;border:1px solid var(--status-color,var(--border));background:var(--status-bg,var(--raised));color:var(--status-color,var(--accent));}
 .order .status[data-status="Em análise"] {--status-color:#facc15;--status-bg:#3c3210}
 .order .status[data-status="Aprovado"] {--status-color:#4ade80;--status-bg:#113924}
