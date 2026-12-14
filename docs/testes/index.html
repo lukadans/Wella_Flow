@@ -87,9 +87,9 @@ function OrderCard({order, review, onDecision, onRepeat, onChange, onRevise}) {
         el("button",{type:"button",className:value==="Aprovado"?"primary":"secondary",key:value,
           disabled:change?.status==="aguardando autorização" || (value==="Ajuste solicitado" && !note.trim()),
           onClick:()=>onDecision(order.number,value,note.trim())},label)))),
-    review && order.status==="Aprovado" && el("button",{type:"button",className:"secondary",
+    review && order.status==="Aprovado" && el("button",{type:"button",className:"secondary order-forward-button",
       disabled:change?.status==="aguardando autorização",
-      onClick:()=>onDecision(order.number,"Encaminhado ao fornecedor","")},"Registrar encaminhamento de demonstração"),
+      onClick:()=>onDecision(order.number,"Encaminhado ao fornecedor","")},"Registrar encaminhamento (teste)"),
     !review && order.status!=="Em revisão" && el("div",{className:"order-card-actions"},
       canRequest && el("button",{type:"button",className:"secondary order-revision-button","aria-expanded":revisionOpen,"aria-controls":"order-revision-"+order.number,onClick:()=>setRevisionOpen(open=>!open)},"Solicitar revisão"),
       el("button",{type:"button",className:"secondary",onClick:()=>onRepeat(order.items)},"Copiar para o carrinho")),
@@ -1580,6 +1580,8 @@ body.wella-auth-locked .mobile-order-rail-preview{display:none!important}
 }
 </style>
 <style id="wella-order-details">
+.order .order-forward-button {display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:12px;padding:10px 14px!important;border-radius:10px;border:1px solid #8ba3b7;background:rgba(125,153,178,.13);color:inherit;font-size:13px;font-weight:600;line-height:1.35;white-space:normal;text-align:center;box-shadow:none}
+.order .order-forward-button:disabled {opacity:.5}
 .order .order-card-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .order .order-card-actions>button {width:100%;min-width:0;min-height:44px;padding:8px!important;font-size:12px;line-height:1.3;white-space:normal}
 .order .order-card-actions>button:only-child {grid-column:1/-1}
