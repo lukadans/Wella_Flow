@@ -57,7 +57,7 @@ function OrderCard({order, review, onDecision, onRepeat, onChange, onRevise}) {
   const canRequest=!review && order.status===Do && change?.status!=="aguardando autorização";
   const el=z.createElement;
   return el("article",{className:"order"},
-    el("header",null,el("div",null,el("h2",null,"Pedido ",order.number),
+    el("header",null,el("div",null,el("h2",{className:"order-professional"},order.professionalName||"Profissional não identificado"),el("p",{className:"order-id"},"Pedido #",order.number),
       el("p",null,el("span",{className:"order-date"},j1.format(order.createdAt))," · ",order.items.reduce((sum,item)=>sum+item.quantity,0)," un.")),
       el("span",{className:"status","data-status":status},statusLabel)),
     order.reviewNote && el("p",{className:"note"},"Nota da conferência · ",order.reviewNote),
@@ -189,7 +189,7 @@ function Pl(event){
     Nl(revision.note);
     setRevision(null);
   }else{
-    Yl(orders=>[{number:(orders[0]?.number??0)+1,items:Gl,note,createdAt:at,status:Do},...orders]);
+    Yl(orders=>[{number:(orders[0]?.number??0)+1,items:Gl,note,createdAt:at,status:Do,professionalName:window.wellaFlowSession?.user?.name||""},...orders]);
     S({});
     setItemNotes({});
     Nl("");
@@ -1608,6 +1608,7 @@ html[data-theme="light"] .order header .order-date {color:#806744}
 .order .order-history {padding-inline-start:20px;font-size:12px;color:var(--muted)}
 .order .order-history li {display:list-item;padding:4px 0;border:0}
 .order button:disabled {opacity:.55;cursor:default}
+.order header .order-professional {font-size:15px;line-height:1.3;overflow-wrap:anywhere;margin:0 0 4px}.order header .order-id {font-size:12px;color:var(--muted);margin:0 0 4px;font-weight:600}
 .order {min-width:0;overflow-wrap:anywhere}
 .order header {display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px}
 .order header>div {flex:1 1 120px;min-width:0}
