@@ -57,7 +57,7 @@ function OrderCard({order, review, onDecision, onRepeat, onChange, onRevise}) {
   return el("article",{className:"order"},
     el("header",null,el("div",null,el("h2",null,"Pedido ",order.number),
       el("p",null,j1.format(order.createdAt)," · ",order.items.reduce((sum,item)=>sum+item.quantity,0)," un.")),
-      el("span",{className:"status"},status)),
+      el("span",{className:"status","data-status":status},status)),
     order.reviewNote && el("p",{className:"note"},"Nota da conferência · ",order.reviewNote),
     change && el("p",{className:"note"},"Mudança ",change.status," · ",change.note),
     el("details",{className:"order-details",open:review||undefined},
@@ -1578,6 +1578,13 @@ body.wella-auth-locked .mobile-order-rail-preview{display:none!important}
 }
 </style>
 <style id="wella-order-details">
+.order .status {display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;max-width:100%;white-space:normal;text-align:center;font-weight:750;line-height:1.25;border:1px solid var(--status-color,var(--border));background:var(--status-bg,var(--raised));color:var(--status-color,var(--accent));}
+.order .status[data-status="Em análise"] {--status-color:#facc15;--status-bg:#3c3210}
+.order .status[data-status="Aprovado"] {--status-color:#4ade80;--status-bg:#113924}
+.order .status[data-status="Ajuste solicitado"] {--status-color:#fb923c;--status-bg:#40240e}
+.order .status[data-status="Recusado"] {--status-color:#f87171;--status-bg:#421b22}
+.order .status[data-status="Em revisão"] {--status-color:#60a5fa;--status-bg:#172c49}
+.order .status[data-status="Encaminhado ao fornecedor"] {--status-color:#22d3ee;--status-bg:#123440}
 .order-details {margin-block:10px;border-top:1px solid var(--border);padding-top:8px}
 .order-details summary {cursor:pointer;color:var(--accent);font-weight:700;min-height:40px;padding-block:9px}
 .order .order-history {padding-inline-start:20px;font-size:12px;color:var(--muted)}
