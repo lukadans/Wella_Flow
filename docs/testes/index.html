@@ -212,7 +212,7 @@ function changeOrder(number,action,note){
     if(order.number!==number || ["Recusado","Encaminhado ao fornecedor"].includes(order.status))return order;
     if(action==="request" && order.status===Do && order.change?.status!=="aguardando autorização"){
       return {...order,change:{status:"aguardando autorização",note},
-        history:[...(order.history??[]),{at:Date.now(),text:"Mudança solicitada · "+note}]};
+        history:[...(order.history??[]),{at:Date.now(),text:"Mudança solicitada"+(note?" · "+note:"")}]};
     }
     if(order.change?.status!=="aguardando autorização" || !["approve","reject"].includes(action))return order;
     const status=action==="approve"?"autorizada":"recusada";
