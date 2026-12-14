@@ -53,12 +53,13 @@ function OrderCard({order, review, onDecision, onRepeat, onChange, onRevise}) {
   const change=order.change;
   const events=order.history??[];
   const status=order.status===Do?"Em análise":order.status;
+  const statusLabel=review?status:order.status===Do?(change?.status==="aguardando autorização"?"Solicitação de mudança em análise":"Pedido em análise"):order.status==="Em revisão"?"Revisão aprovada":status;
   const canRequest=!review && order.status===Do && change?.status!=="aguardando autorização";
   const el=z.createElement;
   return el("article",{className:"order"},
     el("header",null,el("div",null,el("h2",null,"Pedido ",order.number),
       el("p",null,el("span",{className:"order-date"},j1.format(order.createdAt))," · ",order.items.reduce((sum,item)=>sum+item.quantity,0)," un.")),
-      el("span",{className:"status","data-status":status},status)),
+      el("span",{className:"status","data-status":status},statusLabel)),
     order.reviewNote && el("p",{className:"note"},"Nota da conferência · ",order.reviewNote),
     change && el("p",{className:"note"},"Mudança ",change.status," · ",change.note),
     el("details",{className:"order-details",open:review||undefined},
@@ -75,7 +76,7 @@ function OrderCard({order, review, onDecision, onRepeat, onChange, onRevise}) {
         events.map((event,index)=>el("li",{key:index},j1.format(event.at)," · ",event.text)),
         events.length===0 && order.status!==Do && el("li",null,"Situação registrada · ",status))),
     !review && order.status==="Em revisão" && el("div",{className:"note"},
-      el("p",null,"Mudança autorizada. Revise os itens e reenvie para análise."),
+      el("p",null,"Já pode fazer alterações em seu pedido."),
       el("button",{type:"button",className:"primary",onClick:()=>onRevise(order)},"Abrir carrinho da revisão")),
     review && change?.status==="aguardando autorização" && el("div",{className:"actions"},
       el("button",{type:"button",className:"primary",onClick:()=>onChange(order.number,"approve")},"Autorizar mudança"),
