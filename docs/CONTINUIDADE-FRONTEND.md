@@ -18,3 +18,12 @@ Atualização: 14/12/2026. Ambiente: homologação, branch `testes/frontend`. Re
 - Verificações e publicação da referência acima concluídas com sucesso. Não houve validação independente no navegador nesta sessão.
 - Código confirma retirada da fila em Em revisão e retorno após reenvio com mesmo número. O responsável identificou possível erro de fluxo, ainda não especificado. Próximo passo: identificar a divergência concreta e testar a jornada completa sem modificar outras regras ou o layout.
 - Estado local do Acer e sincronização com Obsidian não verificados.
+
+
+## Diretriz aprovada de responsividade — 14/12/2026
+
+- Uma única aplicação responsiva, uma base de código e um endereço estável de homologação para desktop e celular. Não criar implementações independentes por dispositivo; prévias, se necessárias, devem consumir a mesma aplicação.
+- Priorizar a experiência desktop de Conferir pedidos, preservando a experiência mobile já aprovada e as regras de revisão acima. Validar ambos os tamanhos de tela antes de avançar.
+- O endereço mobile registrado acima é a referência histórica de teste, não uma autorização para duplicar a aplicação. Confirmar a arquitetura e a publicação antes de indicar o endereço definitivo compartilhado.
+- Conferir divergências entre tarefa/wella-frontend e testes/frontend antes de sincronizar. No Acer, verificar branch, HEAD e alterações locais; preservar trabalho não versionado e sincronizar somente quando seguro. Atualizar as notas existentes do Obsidian com estas decisões após verificar acesso real.
+- Implementação responsiva, publicação e sincronização local ainda não verificadas.
