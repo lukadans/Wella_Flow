@@ -91,8 +91,8 @@ function OrderCard({order, review, onDecision, onRepeat, onChange, onRevise}) {
       disabled:change?.status==="aguardando autorização",
       onClick:()=>onDecision(order.number,"Encaminhado ao fornecedor","")},"Registrar encaminhamento (teste)"),
     !review && order.status!=="Em revisão" && el("div",{className:"order-card-actions"},
-      canRequest && el("button",{type:"button",className:"secondary order-revision-button","aria-expanded":revisionOpen,"aria-controls":"order-revision-"+order.number,onClick:()=>setRevisionOpen(open=>!open)},"Solicitar revisão"),
-      el("button",{type:"button",className:"secondary",onClick:()=>onRepeat(order.items)},"Copiar para o carrinho")),
+      el("button",{type:"button",className:"secondary order-copy-button",onClick:()=>onRepeat(order.items)},"Copiar para o carrinho"),
+      el("button",{type:"button",className:"secondary order-revision-button",disabled:!canRequest,title:canRequest?"Solicitar autorização para mudar este pedido":change?.status==="aguardando autorização"?"Já existe uma solicitação em análise":"Revisão indisponível nesta situação","aria-expanded":canRequest&&revisionOpen,"aria-controls":canRequest&&revisionOpen?"order-revision-"+order.number:undefined,onClick:()=>setRevisionOpen(open=>!open)},"Solicitar revisão")),
     canRequest && revisionOpen && el("form",{id:"order-revision-"+order.number,className:"order-revision-form",onSubmit:event=>{event.preventDefault();onChange(order.number,"request",note.trim());setRevisionOpen(false);setNote("");}},
       el("label",{className:"field"},"O que precisa mudar? (opcional)",
         el("textarea",{value:note,onChange:event=>setNote(event.target.value),maxLength:500,rows:3,placeholder:"Ex.: alterar a quantidade ou retirar um produto."})),
@@ -1625,6 +1625,13 @@ html[data-theme="light"] .order header .order-date {color:#806744}
 .order .order-forward-button {min-height:44px;border-color:rgba(139,163,183,.42);background:rgba(125,153,178,.08);font-size:12px}
 .order .field textarea {border-radius:10px;padding:10px 12px;line-height:1.5}
 @media(max-width:420px){.order header {gap:8px;align-items:center}.order header>div {flex:1 1 110px}.order header .status {flex:0 1 auto;max-width:55%;justify-content:center}.order .order-card-actions {grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}}
+/* wella-my-orders-actions: preserve existing request eligibility */
+.order .order-card-actions {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.order .order-card-actions>button {display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;font-size:12px;font-weight:650;border-radius:10px;box-shadow:none}
+.order .order-card-actions .order-copy-button {background:transparent;border:1px solid var(--border);color:var(--text)}
+.order .order-card-actions .order-revision-button {background:rgba(232,221,200,.10);color:var(--champagne,#f3e5c9);border:1px solid color-mix(in srgb,var(--champagne,#f3e5c9) 65%,transparent)}
+.order .order-card-actions .order-revision-button:disabled {opacity:.45;cursor:not-allowed;box-shadow:none}
+html[data-theme="light"] .order .order-card-actions .order-revision-button {color:#806744;border-color:#b9a586;background:rgba(185,165,134,.10)}
 /* wella-order-status: visual-only, customer and review orders */
 .order.order--status-integrated header {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-content:stretch;gap:10px}
 .order.order--status-integrated header>div {min-width:0}
