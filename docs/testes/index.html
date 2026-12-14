@@ -1630,10 +1630,10 @@ html[data-theme="light"] .order header .order-date {color:#806744}
 .order.order--customer header>div {min-width:0}
 .order.order--customer header .status {
   display:flex;align-items:flex-start;justify-content:flex-start;gap:8px;
-  width:100%;max-width:100%;min-width:0;box-sizing:border-box;
-  border:0;border-radius:0;background:transparent;box-shadow:none;
+  width:fit-content;max-width:100%;min-width:0;box-sizing:border-box;justify-self:start;
+  border:1px solid var(--status-color,var(--champagne,#f3e5c9));border-radius:6px;background:transparent;box-shadow:none;
   color:var(--text);font-size:12px;font-weight:600;line-height:1.45;
-  padding:0;text-align:left;white-space:normal;overflow-wrap:anywhere;
+  padding:4px 8px;text-align:left;white-space:normal;overflow-wrap:anywhere;
 }
 .order.order--customer header .status::before {
   content:"";display:block;width:7px;height:7px;flex:0 0 7px;
