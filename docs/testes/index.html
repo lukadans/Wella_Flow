@@ -1656,6 +1656,26 @@ body.wella-auth-locked .mobile-order-rail-preview{display:none!important}
   main {padding-top:max(12px,env(safe-area-inset-top,0px))}
 }
 
+/* wella-mobile-full-width-product-note */
+@media (max-width:760px) {
+  dialog[aria-labelledby="draft-title"] .draft-items .draft-product-card {
+    grid-template-areas:
+      "art meta"
+      "art title"
+      "art description"
+      "art details"
+      "note note";
+    row-gap:4px!important;
+  }
+  .draft-product-card__body {display:contents}
+  .draft-product-card__art {grid-area:art}
+  .draft-product-card__meta {grid-area:meta}
+  .draft-product-card__title {grid-area:title}
+  .draft-product-card__description {grid-area:description}
+  .draft-product-card__details {grid-area:details}
+  .draft-product-card__note {grid-area:note;min-width:0;margin-top:3px}
+}
+
 /* wella-mobile-review-button-refinement */
 @media (max-width:760px) {
   dialog[aria-labelledby="draft-title"] .wella-review-checkout .wella-review-checkout__submit {
