@@ -1659,21 +1659,34 @@ body.wella-auth-locked .mobile-order-rail-preview{display:none!important}
 /* wella-mobile-full-width-product-note */
 @media (max-width:760px) {
   dialog[aria-labelledby="draft-title"] .draft-items .draft-product-card {
+    grid-template-columns:64px minmax(0,1fr) 40px!important;
     grid-template-areas:
-      "art meta"
-      "art title"
-      "art description"
-      "art details"
-      "note note";
+      "art meta remove"
+      "art title remove"
+      "art description description"
+      "art details details"
+      "note note note";
     row-gap:4px!important;
   }
+  .draft-product-card .cart-remove {
+    grid-area:remove;position:static;justify-self:end;align-self:start;
+    width:40px!important;min-width:40px!important;min-height:40px!important;
+    margin:0!important;
+  }
   .draft-product-card__body {display:contents}
+  .draft-product-card__meta {padding-right:0;min-width:0;overflow-wrap:anywhere}
+  .draft-product-card__title {min-width:0;overflow-wrap:anywhere}
   .draft-product-card__art {grid-area:art}
   .draft-product-card__meta {grid-area:meta}
   .draft-product-card__title {grid-area:title}
   .draft-product-card__description {grid-area:description}
   .draft-product-card__details {grid-area:details}
   .draft-product-card__note {grid-area:note;min-width:0;margin-top:3px}
+}
+@media (max-width:360px) {
+  dialog[aria-labelledby="draft-title"] .draft-items .draft-product-card {
+    grid-template-columns:52px minmax(0,1fr) 40px!important;
+  }
 }
 
 /* wella-mobile-review-button-refinement */
