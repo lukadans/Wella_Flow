@@ -1608,6 +1608,18 @@ html[data-theme="light"] .order header .order-date {color:#806744}
 .order .order-history {padding-inline-start:20px;font-size:12px;color:var(--muted)}
 .order .order-history li {display:list-item;padding:4px 0;border:0}
 .order button:disabled {opacity:.55;cursor:default}
+.order {min-width:0;overflow-wrap:anywhere}
+.order header {display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px}
+.order header>div {flex:1 1 120px;min-width:0}
+.order header .status {box-sizing:border-box;flex:0 1 auto;min-width:0;max-width:100%;padding:6px 10px;overflow-wrap:anywhere}
+.order .actions {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;align-items:stretch}
+.order .actions>button,.order .order-card-actions>button,.order .note>button {box-sizing:border-box;min-width:0;min-height:44px;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.35;padding:9px 10px!important}
+.order .field {min-width:0;max-width:100%}
+.order .field textarea {box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:80px}
+.order .order-details ul li {display:flex;align-items:flex-start;gap:10px}
+.order .order-details ul li>span {flex:1;min-width:0;overflow-wrap:anywhere}
+.order .order-details ul li>strong {flex-shrink:0;white-space:nowrap}
+@media(max-width:420px){.order header .status {flex-basis:100%;justify-content:flex-start;text-align:left}.order .order-card-actions {grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}}
 </style>
 <style id="wella-cart-quantity-controls">
 .draft-product-card__meta {padding-right:40px}
