@@ -1,5 +1,13 @@
 # Wella Flow · Homologação do frontend
 
+## Catálogo real privado · 19/12/2026
+
+- [Visualização exclusiva](https://lukadans.github.io/Wella_Flow/?catalogo=real): abre sem os produtos de demonstração. Selecione **Importar catálogo real** e o JSON privado **Wella_Flow_Catalogo_Para_App.json** (esquema `wella-flow-catalog/1.1`). O catálogo validado aparece na mesma aplicação; nenhum arquivo comercial é hospedado no GitHub Pages.
+- A importação usa o preço da tabela comercial (`price_cents`), separado do preço do site, e preserva SKU, nome, marca, tipo, linha, gramatura, tonalidade, EAN, descrição e imagem. Os códigos comerciais, URLs de origem e preços são mantidos apenas na sessão privada do navegador; não são enviados para o repositório. Os links de foto são referências oficiais e carregam sob demanda, não são as artes 02 finais.
+- A sessão privada do catálogo, os favoritos, os rascunhos, as ordens e as consolidações de teste ficam isolados dos dados de demonstração. Recarregar a aba preserva a sessão; **Encerrar sessão privada** limpa esses dados mediante confirmação. A autenticação continua sendo uma demonstração, não um backend ou autorização real.
+- Busca por SKU, EAN, marca, linha e tonalidade; filtros pelos tipos existentes; 24 cards por vez, com **Ver mais produtos**. A pesquisa e os filtros operam sobre o catálogo inteiro. O fluxo de pedidos existente foi preservado.
+- Commit [`d05116e`](https://github.com/lukadans/Wella_Flow/commit/d05116e13d3c1c554df5681fcaff8f57cd9b677d). Validação do normalizador com a base privada: 195 SKUs únicos, 10 tipos, preços comerciais e descrições preservados, persistência e isolamento simulados, quatro entradas inválidas rejeitadas e sintaxe do módulo verificada. Teste no navegador desktop/mobile ainda pendente; executar com arquivo privado local, sem incorporar esse arquivo ao Git. CI de homologação é distinta da aprovação funcional.
+
 ## Retomada
 
 **14/12/2026 · Conferir pedidos · Em validação.** Priorizar o desktop e preservar a experiência móvel aprovada. Usar [a mesma prévia](https://lukadans.github.io/Wella_Flow/) nos dois dispositivos. A moldura de celular exibe o [mesmo aplicativo](testes/index.html).
