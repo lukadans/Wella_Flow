@@ -1,12 +1,12 @@
 # Wella Flow · Homologação do frontend
 
-## Catálogo real privado · 19/12/2026
+## Catálogo real · 19/12/2026
 
-- [Visualização exclusiva](https://lukadans.github.io/Wella_Flow/?catalogo=real): abre sem os produtos de demonstração. Selecione **Importar catálogo real** e o JSON privado **Wella_Flow_Catalogo_Para_App.json** (esquema `wella-flow-catalog/1.1`). O catálogo validado aparece na mesma aplicação; nenhum arquivo comercial é hospedado no GitHub Pages.
-- A importação usa o preço da tabela comercial (`price_cents`), separado do preço do site, e preserva SKU, nome, marca, tipo, linha, gramatura, tonalidade, EAN, descrição e imagem. Os códigos comerciais, URLs de origem e preços são mantidos apenas na sessão privada do navegador; não são enviados para o repositório. Os links de foto são referências oficiais e carregam sob demanda, não são as artes 02 finais.
-- A sessão privada do catálogo, os favoritos, os rascunhos, as ordens e as consolidações de teste ficam isolados dos dados de demonstração. Recarregar a aba preserva a sessão; **Encerrar sessão privada** limpa esses dados mediante confirmação. A autenticação continua sendo uma demonstração, não um backend ou autorização real.
-- Busca por SKU, EAN, marca, linha e tonalidade; filtros pelos tipos existentes; 24 cards por vez, com **Ver mais produtos**. A pesquisa e os filtros operam sobre o catálogo inteiro. O fluxo de pedidos existente foi preservado.
-- Commit [`d05116e`](https://github.com/lukadans/Wella_Flow/commit/d05116e13d3c1c554df5681fcaff8f57cd9b677d). Validação do normalizador com a base privada: 195 SKUs únicos, 10 tipos, preços comerciais e descrições preservados, persistência e isolamento simulados, quatro entradas inválidas rejeitadas e sintaxe do módulo verificada. Teste no navegador desktop/mobile ainda pendente; executar com arquivo privado local, sem incorporar esse arquivo ao Git. CI de homologação é distinta da aprovação funcional.
+- [Homologação com catálogo real](https://lukadans.github.io/Wella_Flow/?catalogo=real) abre automaticamente os 195 SKUs mapeados com nomes, marcas, tipos, linhas, tamanhos, identificadores públicos e URLs de fotos oficiais da coleta. A fonte `docs/testes/catalogo-publico.js` contém apenas referências públicas dos produtos e valores do site na coleta, sem preços, códigos, linhas ou vínculos comerciais do salão. Não representa estoque ou preço atual. O acervo de artes finais permanece pendente.
+- O endereço normal também abre os produtos reais. Para exercício com as seis amostras históricas, usar `?catalogo=demo` explicitamente. O estado de pedidos, favoritos e rascunhos da prévia pública é isolado do modo demonstração.
+- **Usar preços comerciais (opcional)** permite importar localmente o JSON privado **Wella_Flow_Catalogo_Para_App.json** (esquema `wella-flow-catalog/1.1`) sem publicar o arquivo. A sessão privada usa o preço da tabela comercial (`price_cents`), separado do preço do site, preserva descrições e campos técnicos e mantém os dados exclusivamente na aba. Recarregar preserva a sessão; encerrar a sessão privada limpa esses dados após confirmação. Não é autenticação nem backend real.
+- Busca por SKU, EAN, marca, linha e tonalidade; filtros pelos 10 tipos; 24 cards iniciais, com **Ver mais produtos** para o restante. A pesquisa opera no conjunto inteiro. O fluxo do carrinho e dos pedidos existente permanece.
+- Commit [`4af9dd1`](https://github.com/lukadans/Wella_Flow/commit/4af9dd11d78817b448296a8ef041f91b827c149c). Validação da fonte pública e privada com 195 SKUs únicos, associação correta dos preços de cada origem, isolamento dos três modos e sintaxe do módulo. A aprovação funcional e visual segue separada da publicação de homologação.
 
 ## Retomada
 
