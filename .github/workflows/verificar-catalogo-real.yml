@@ -1,0 +1,56 @@
+name: Verificar catálogo real publicado
+on:
+  push:
+    branches: [testes/frontend]
+    paths:
+      - '.github/workflows/verificar-catalogo-real.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Testar catálogo real em desktop e celular
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$CHROME_PATH" ]; then npx playwright install chromium; fi
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
+            try{
+              for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
+                const page=await browser.newPage({viewport,reducedMotion:'reduce'});
+                const errors=[];page.on('pageerror',err=>errors.push(err.message));
+                await page.goto('https://lukadans.github.io/Wella_Flow/?catalogo=real&rev=4af9dd1',{waitUntil:'domcontentloaded'});
+                await page.locator('.product').first().waitFor({state:'visible',timeout:20000});
+                const info=await page.evaluate(()=>{
+                  const p=window.wellaPublicCatalog?.products||[];
+                  return {count:p.length,unique:new Set(p.map(x=>x.sku)).size,privateFields:p.filter(x=>'commercial_code' in x||'price_cents' in x||'commercial_row' in x).length};
+                });
+                assert.deepEqual(info,{count:195,unique:195,privateFields:0});
+                assert.match(await page.locator('.results').textContent(),/195 produtos.*Catálogo real/);
+                assert.equal(await page.locator('.product').count(),24);
+                await page.locator('button.catalog-more').click();
+                await page.waitForFunction(()=>document.querySelectorAll('.product').length===48);
+                await page.getByRole('searchbox',{name:'Buscar produto'}).fill('Oil Reflections - Óleo Capilar 100ml');
+                await page.waitForFunction(()=>document.querySelector('.results')?.textContent.includes('1 produto'));
+                assert.match(await page.locator('.product-title').first().textContent(),/Oil Reflections.*100ml/);
+                await page.getByRole('searchbox',{name:'Buscar produto'}).fill('');
+                await page.getByRole('button',{name:'Condicionador',exact:true}).click();
+                await page.waitForFunction(()=>document.querySelector('.product-line')&&document.querySelector('.filters button[aria-pressed="true"]')?.textContent==='Condicionador');
+                assert.ok(await page.locator('.product').count()>0);
+                assert.equal(errors.length,0,errors.join('; '));
+                console.log(JSON.stringify({viewport,source:info,countInitial:24,countAfterMore:48,search:'OK',filter:'OK',pageErrors:errors.length}));
+                await page.close();
+              }
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
