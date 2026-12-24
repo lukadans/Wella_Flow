@@ -1,0 +1,93 @@
+name: Wella Flow - homologacao e producao
+
+on:
+  push:
+    branches:
+      - main
+      - testes/frontend
+    paths:
+      - 'docs/testes/**'
+      - '.github/workflows/frontend-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wella-flow-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter versao aprovada da main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: fonte-main
+          persist-credentials: false
+      - name: Obter versao em homologacao
+        uses: actions/checkout@v4
+        with:
+          ref: testes/frontend
+          path: fonte-testes
+          persist-credentials: false
+      - name: Montar destinos sem promover o teste
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s fonte-testes/docs/testes/index.html
+          test -s fonte-testes/docs/testes/visualizacao-celular.html
+          mkdir -p site
+          cp -a fonte-testes/docs/testes/. site/
+          test ! -e site/producao || { echo 'ERRO: pasta producao reservada'; exit 1; }
+          mkdir -p site/producao
+          test_sha="$(git -C fonte-testes rev-parse HEAD)"
+          main_sha="$(git -C fonte-main rev-parse HEAD)"
+          printf '{"ambiente":"homologacao","branch":"testes/frontend","commit":"%s"}\n' "$test_sha" > site/_ambiente.json
+          if test -s fonte-main/docs/testes/index.html; then
+            cp -a fonte-main/docs/testes/. site/producao/
+            status=publicado
+          else
+            status=aguardando_primeira_versao_aprovada
+            cat > site/producao/index.html <<'HTML'
+          <!doctype html>
+          <html lang="pt-BR">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <title>Wella Flow — Produção</title>
+            <style>
+              :root{color-scheme:dark}body{margin:0;background:#0b131d;color:#edf2f7;font:16px/1.6 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
+              main{max-width:620px;padding:32px}h1{font-size:1.8rem}p{color:#c3cfdd}a{color:#b9d5f7}
+            </style>
+          </head>
+          <body><main><h1>Wella Flow · Produção</h1>
+            <p>O catálogo ainda não foi promovido e aprovado na branch <code>main</code>. Este endereço é reservado exclusivamente para a versão de produção.</p>
+            <p>Para conferir o trabalho em andamento, acesse a <a href="../?catalogo=real">homologação</a>. As alterações de testes não são publicadas aqui.</p>
+          </main></body></html>
+          HTML
+          fi
+          printf '{"ambiente":"producao","branch":"main","commit":"%s","status":"%s"}\n' "$main_sha" "$status" > site/producao/_ambiente.json
+          echo "HOMOLOGACAO_SHA=$test_sha"
+          echo "PRODUCAO_SHA=$main_sha"
+          echo "PRODUCAO_STATUS=$status"
+      - name: Enviar artefato unico com dois caminhos isolados
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar ambientes no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
