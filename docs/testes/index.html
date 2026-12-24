@@ -78,15 +78,35 @@ function leaveMappedCatalog(){
 function cn(b,Z){const key=PrivateMode?"wella-mapped:"+b:PublicMode?"wella-public-preview:"+b:b;const[X,h]=Jl.useState(()=>{try{return JSON.parse((PrivateMode?sessionStorage:localStorage).getItem(key))??Z}catch{return Z}});return Jl.useEffect(()=>{try{(PrivateMode?sessionStorage:localStorage).setItem(key,JSON.stringify(X))}catch{}},[key,X]),[X,h]}const sy=b=>b.normalize("NFD").replace(new RegExp("\\p{Diacritic}","gu"),"").toLowerCase();function describeProduct(product) {
   return product.description || product.type+" da linha "+product.line+", em embalagem de "+product.size+".";
 }
+// Apenas imagens com assets confirmados entram na galeria; nao repetir a mesma foto.
+const wellaCardArtExtras = {"1177":["./imagens/1177-banner.webp"]};
+function wellaCardImages(product){
+  return PublicMode ? [product.image,...(wellaCardArtExtras[product.sku]||[])] : [product.image];
+}
 function CatalogProduct({product, favorite, onFavorite, onAdd, onPreview, expanded, mobile, quantity}) {
+  const images=wellaCardImages(product);
+  const [imageIndex,setImageIndex]=Jl.useState(0);
+  Jl.useEffect(()=>setImageIndex(0),[product.sku]);
+  const selectedImage=imageIndex%images.length;
+  const moveImage=(direction,event)=>{
+    event.preventDefault();
+    event.stopPropagation();
+    setImageIndex(index=>(index+direction+images.length)%images.length);
+  };
   const showDetails = () => onPreview(product);
   return z.createElement("article", {
     className:"product",
+    "data-sku":product.sku,
     onPointerEnter:e=>{if(!mobile && e.pointerType!=="touch") showDetails()},
     onFocus:mobile ? undefined : showDetails
   },
-    z.createElement("div",{className:"product-art "+product.color,"aria-hidden":"true"},
-      z.createElement("img",{src:product.image,alt:"",width:"320",height:"280",loading:"lazy",decoding:"async",referrerPolicy:"no-referrer"})),
+    z.createElement("div",{className:"product-art "+product.color},
+      z.createElement("img",{src:images[selectedImage],alt:"Imagem "+(selectedImage+1)+" de "+images.length+" de "+product.name,width:"320",height:"280",loading:"lazy",decoding:"async",referrerPolicy:"no-referrer"}),
+      images.length>1 && z.createElement(Jl.Fragment,null,
+        z.createElement("button",{type:"button",className:"wella-gallery-arrow wella-gallery-previous","aria-label":"Imagem anterior de "+product.name,onClick:event=>moveImage(-1,event)},"‹"),
+        z.createElement("button",{type:"button",className:"wella-gallery-arrow wella-gallery-next","aria-label":"Próxima imagem de "+product.name,onClick:event=>moveImage(1,event)},"›"),
+        z.createElement("span",{className:"wella-gallery-count","aria-live":"polite","aria-atomic":"true"},(selectedImage+1)+" / "+images.length)
+      )),
     z.createElement("button",{
       type:"button",className:"icon-button favorite","aria-label":"Favoritar "+product.name,
       "aria-pressed":favorite,onClick:onFavorite
@@ -1630,6 +1650,34 @@ body.wella-auth-locked .mobile-order-rail-preview{display:none!important}
 .filters.catalog-expanded{min-width:0;max-width:100%}
 .mobile-description{max-height:16rem;overflow:auto}
 @media(max-width:760px){.filters.catalog-expanded{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:2px 0 8px;gap:6px}.filters.catalog-expanded button{flex:0 0 auto;padding-inline:12px}.catalog-import-row{align-items:center;justify-content:flex-end}.catalog-import-action,.catalog-import-exit{flex:0 0 auto}}
+</style>
+
+<style id="wella-product-gallery-v1">
+/* Galeria por SKU: controles somente para produtos com mais de uma arte validada. */
+.product-art{position:relative}
+.product-art .wella-gallery-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+  width:44px;height:44px;display:grid;place-items:center;
+  border:1px solid rgba(243,229,201,.65);border-radius:50%;
+  background:rgba(20,29,40,.82);color:#f3e5c9;
+  font:400 30px/1 system-ui,sans-serif;cursor:pointer;
+  box-shadow:0 3px 12px rgba(0,0,0,.18);
+  transition:background-color .16s ease,border-color .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.product-art .wella-gallery-previous{left:6px}
+.product-art .wella-gallery-next{right:6px}
+.product-art .wella-gallery-arrow:hover{background:#293647;border-color:#f3e5c9}
+.product-art .wella-gallery-arrow:focus-visible{outline:3px solid #f3e5c9;outline-offset:2px}
+.product-art .wella-gallery-count{
+  position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+  z-index:2;min-width:42px;padding:3px 9px;border-radius:999px;
+  background:rgba(20,29,40,.82);color:#f3e5c9;
+  font:600 11px/1.25 system-ui,sans-serif;text-align:center;white-space:nowrap;
+}
+@media(prefers-reduced-motion:reduce){
+  .product-art .wella-gallery-arrow{transition:none}
+}
 </style>
 </head>
 <style id="wella-cart-compact-items">
