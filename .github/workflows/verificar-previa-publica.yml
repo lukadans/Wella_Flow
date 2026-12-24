@@ -127,6 +127,18 @@ jobs:
                 assert.equal(await search.inputValue(),'1177');
                 const card=page.locator('.product[data-sku="1177"]');
                 await card.waitFor({state:'visible',timeout:20000});
+                const cardStyle=()=>card.evaluate(el=>{
+                  const style=getComputedStyle(el);
+                  return {borderColor:style.borderColor,boxShadow:style.boxShadow,transform:style.transform};
+                });
+                const normal=await cardStyle();
+                assert.notEqual(normal.boxShadow,'none');
+                assert.match(normal.borderColor,/196, 176, 140/);
+                await card.hover();
+                const hover=await cardStyle();
+                assert.match(hover.borderColor,/234, 213, 173/);
+                assert.notEqual(hover.boxShadow,normal.boxShadow);
+                console.log('CARD DESTACADO',JSON.stringify({viewport,normal,hover}));
                 const next=card.getByRole('button',{name:/Próxima imagem/});
                 const previous=card.getByRole('button',{name:/Imagem anterior/});
                 assert.equal(await next.count(),1);
