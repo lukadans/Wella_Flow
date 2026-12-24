@@ -97,3 +97,54 @@ jobs:
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exit(1)})
           JS
+
+      - name: Testar navegacao das imagens nos cards em desktop e mobile
+        shell: bash
+        run: |
+          set -euo pipefail
+          for n in $(seq 1 15); do
+            if curl -fsSL --max-time 20 'https://lukadans.github.io/Wella_Flow/?gallery=check' -o /tmp/wella-gallery.html && grep -q 'wella-product-gallery-v1' /tmp/wella-gallery.html; then
+              break
+            fi
+            sleep 5
+          done
+          grep -q 'wella-product-gallery-v1' /tmp/wella-gallery.html
+          cd "$RUNNER_TEMP"
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
+            try {
+              for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+                const page=await browser.newPage({viewport,reducedMotion:'reduce'});
+                const errors=[];
+                page.on('pageerror',error=>errors.push(error.message));
+                await page.goto('https://lukadans.github.io/Wella_Flow/?catalogo=real&gallery=check',{waitUntil:'domcontentloaded'});
+                const search=page.getByRole('searchbox',{name:'Buscar produto'});
+                await search.fill('1177');
+                const card=page.locator('.product[data-sku="1177"]');
+                await card.waitFor({state:'visible',timeout:20000});
+                const next=card.getByRole('button',{name:/Próxima imagem/});
+                const previous=card.getByRole('button',{name:/Imagem anterior/});
+                assert.equal(await next.count(),1);
+                assert.equal(await previous.count(),1);
+                const img=card.locator('.product-art img');
+                assert.match(await img.getAttribute('src'),/1177\.webp$/);
+                await next.click();
+                await page.waitForFunction(()=>document.querySelector('.product[data-sku="1177"] .product-art img')?.getAttribute('src')?.endsWith('1177-banner.webp'));
+                assert.equal((await card.locator('.wella-gallery-count').textContent()).trim(),'2 / 2');
+                await previous.click();
+                await page.waitForFunction(()=>document.querySelector('.product[data-sku="1177"] .product-art img')?.getAttribute('src')?.endsWith('1177.webp'));
+                await search.fill('1189');
+                const one=page.locator('.product[data-sku="1189"]');
+                await one.waitFor({state:'visible',timeout:20000});
+                assert.equal(await one.locator('.wella-gallery-arrow').count(),0);
+                assert.deepEqual(errors,[]);
+                console.log('GALERIA OK',JSON.stringify({viewport,sku_com_duas_imagens:'1177',sku_imagem_unica:'1189',erros:errors.length}));
+                await page.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
