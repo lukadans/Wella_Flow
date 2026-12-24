@@ -48,7 +48,9 @@ function readPublicCatalog(){
   try{
     const data=window.wellaPublicCatalog;
     if(data?.schema_version!=="wella-public-preview/1"||!Array.isArray(data.products))return [];
-    return normalizeMappedCatalog({schema_version:"wella-flow-catalog/1.1",products:data.products.map(p=>({sku:p.sku,name:p.name,brand:p.brand,line:p.line,type:p.type,size:p.size,shade:p.shade,ean:p.ean,image:p.image,site_price_cents:p.site_price_cents,price_cents:p.site_price_cents}))});
+    return normalizeMappedCatalog({schema_version:"wella-flow-catalog/1.1",products:data.products.map(p=>({sku:p.sku,name:p.name,brand:p.brand,line:p.line,type:p.type,size:p.size,shade:p.shade,ean:p.ean,image:p.image,site_price_cents:p.site_price_cents,price_cents:p.site_price_cents}))}).map(p=>({
+      ...p,image:"./imagens/"+p.sku+(p.sku==="1235"?".svg":".webp")
+    }));
   }catch{return [];}
 }
 function readMappedCatalog(){
