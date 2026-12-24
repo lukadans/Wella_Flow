@@ -80,8 +80,7 @@ jobs:
                 await page.goto('https://lukadans.github.io/Wella_Flow/'+(mode==='wrapper'?'visualizacao-celular.html':'index.html')+'?verify='+process.env.GITHUB_SHA,{waitUntil:'domcontentloaded'});
                 const view=mode==='wrapper'?page.frameLocator('iframe[title="Wella Flow em largura de celular"]'):page;
                 await view.locator('.product .add').first().click({timeout:15000});
-                if(mode==='desktop')await view.locator('.page-header .draft-button').first().click({timeout:15000});
-                else await view.locator('.mobile-order-rail-preview__toggle').click({timeout:15000});
+                await view.locator('.mobile-order-rail-preview__toggle').click({timeout:15000});
                 const q=view.locator('dialog[open] .draft-product-card .quantity').first();
                 await q.waitFor({state:'visible',timeout:15000});
                 const inspect=()=>q.evaluate(el=>{const c=el.closest('.draft-product-card');const b=el.querySelector('.icon-button:last-child');const st=getComputedStyle(el),cs=getComputedStyle(c);return {width:innerWidth,design:document.documentElement.dataset.design,theme:document.documentElement.dataset.theme,border:st.borderColor,borderWidth:st.borderWidth,shadow:st.boxShadow,cardBorder:cs.borderColor,cardShadow:cs.boxShadow,buttonBorder:getComputedStyle(b).borderColor,quantity:el.querySelector('input').value}});
