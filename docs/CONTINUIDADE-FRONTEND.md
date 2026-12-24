@@ -1,25 +1,25 @@
 # Wella Flow · Homologação do frontend
 
-## Estado dos ambientes e retomada · 24/12/2026
+## Publicação de homologação e produção · 24/12/2026
 
-**Escopo desta atualização:** documentação de continuidade da homologação, sem alteração de código, imagens, workflows, configuração do Pages ou `main`. Referências verificadas pelo conector GitHub; estado do Acer e arquivos locais **não verificados**.
+**Correção aplicada ao fluxo**, sem promoção de código do catálogo para `main`. O catálogo de testes continua na raiz do GitHub Pages; um segundo caminho está reservado para a versão aprovada da `main`. Ambos são publicados como **diretórios separados dentro do mesmo site GitHub Pages**, não como domínios nem backends independentes.
 
-| Referência | Evidência / situação |
-| --- | --- |
-| Repositório oficial | [`lukadans/Wella_Flow`](https://github.com/lukadans/Wella_Flow) |
-| Branch de homologação | `testes/frontend`, HEAD `0b85f78086fd0b7fe3f2f8dbe1827752d96fe870` antes desta atualização documental; commit de 24/12 com ajuste na arte comercial do card |
-| Branch `main` | HEAD `539db79cd3b79d500732e7da521b682b9b69ada0` na consulta; **não alterada** |
-| Artefato de homologação | `docs/testes/index.html`, com assets em `docs/testes/` |
-| Workflow | [`frontend-preview.yml`](../.github/workflows/frontend-preview.yml): dispara em `push` para `testes/frontend` quando muda `docs/testes/**` ou o próprio workflow; envia `docs/testes` como artefato e executa `actions/deploy-pages@v4` no ambiente `github-pages` |
-| Última execução de publicação conferida | [GitHub Actions #63](https://github.com/lukadans/Wella_Flow/actions/runs/51637349225), 24/12/2026, **build e deploy com conclusão `success`**; o log registra `pages_build_version=0b85f78...` e URL `https://lukadans.github.io/Wella_Flow/` |
-| Prévia publicada (mesmo endereço do projeto) | [Catálogo real](https://lukadans.github.io/Wella_Flow/?catalogo=real) — endereço informado pelo deploy de `testes/frontend`; o sucesso do deploy **não comprova** inspeção visual, teste físico nem publicação independente de `main` |
-| Independência dos ambientes | **Pendente**: o workflow de homologação publica no endereço compartilhado do GitHub Pages. Não foi identificada/validada uma URL distinta para uma versão implantada a partir da `main`. A configuração ativa do Pages não pôde ser consultada nesta sessão. |
+| Destino | URL | Origem do conteúdo |
+| --- | --- | --- |
+| Homologação | [Abrir testes](https://lukadans.github.io/Wella_Flow/?catalogo=real) | `testes/frontend:docs/testes/` |
+| Produção | [Abrir produção](https://lukadans.github.io/Wella_Flow/producao/) | `main:docs/testes/`, **quando existir uma versão aprovada** |
 
-**Diagnóstico e limite de validação.** O código de `main` e `testes/frontend` é diferente; uma branch Git não equivale a um site implantado. A publicação de testes foi confirmada por jobs e logs do GitHub Actions, **não por uma inspeção da interface em navegador ou celular**. Assim, há uma publicação acessível indicada pelo deploy, mas não dois endereços independentes e verificados para comparação visual. Alterações futuras em `docs/testes/**` poderão publicar novamente no mesmo endereço; não tratar esse endereço como uma produção independente e protegida.
+**Estado real da produção:** `main` não contém `docs/testes/index.html` nem outro frontend publicado. Por segurança, `/producao/` mostra uma página informando que a primeira versão está pendente. É **incorreto** mostrar o catálogo de `testes/frontend` nesse endereço ou chamar a página de reserva de um catálogo funcional.
 
-**Próximo passo operacional.** (1) Conferir a configuração de Pages e a topologia dos workflows/deployments; (2) definir e validar um destino de homologação que não substitua a publicação destinada à `main`, preservando o catálogo existente e sem criar versões paralelas de código; (3) confirmar em navegador a URL, o commit efetivamente servido e desktop/mobile; (4) retomar a revisão das imagens e do banner/toolbar do catálogo, uma mudança por vez, submetendo a prévia à aprovação. **Nenhuma promoção para `main`, alteração de produção ou reconfiguração de publicação foi autorizada por esta atualização.**
+**Implementação.** O arquivo `.github/workflows/frontend-preview.yml` foi instalado na `main` e atualizado em `testes/frontend`. Em push para uma dessas branches com mudanças em `docs/testes/**` ou nesse workflow, são feitos dois checkouts explícitos, copiados para destinos separados do mesmo artefato, e publicado o resultado de forma serializada. Isso permite manter a produção baseada apenas na `main` e a homologação apenas em `testes/frontend`; uma alteração de testes reconstrói o site, mas **não muda o código servido em `/producao/`**. O conteúdo do catálogo, das artes e da interface não foi modificado nesta correção. O workflow `verificar-previa-publica.yml` recebeu uma etapa para conferir HTTP 200, metadados de ambiente e as duas URLs.
 
-**Registro da etapa.** Fontes lidas: `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, este documento e `.github/workflows/frontend-preview.yml`. Verificações feitas: refs remotas, conteúdo do workflow e [logs do job de deploy](https://github.com/lukadans/Wella_Flow/actions/runs/51637349225); **não executados**: testes de interface, testes em aparelho físico, `git status` no Acer ou sincronização do Obsidian. A alteração documental deste registro não aciona o workflow de homologação, pois o caminho `docs/CONTINUIDADE-FRONTEND.md` não está nos filtros `paths` desse workflow.
+**Rastreabilidade:**
+- `main`: commit de infraestrutura [`8a37a4f`](https://github.com/lukadans/Wella_Flow/commit/8a37a4f5a2c22f8728c2d0a6983772b81adf4ec4), sem promoção de frontend.
+- `testes/frontend`: [`f33cdb7`](https://github.com/lukadans/Wella_Flow/commit/f33cdb716a885eae8d302705c699bfdc065ba8d0) (workflow) e [`ec89de6`](https://github.com/lukadans/Wella_Flow/commit/ec89de60f2fd18785b7f289dc4c9872bcf9ab6dd) (verificador).
+- Deploy [iniciado pela main](https://github.com/lukadans/Wella_Flow/actions/runs/51677694968) e [iniciado pelos testes](https://github.com/lukadans/Wella_Flow/actions/runs/51677707647): conclusões `success`. O build registrou produção `aguardando_primeira_versao_aprovada`.
+- A checagem automatizada de acesso HTTP e proveniência foi iniciada no [workflow de verificação](https://github.com/lukadans/Wella_Flow/actions/runs/51677875216); resultado a conferir antes de declarar a validação externa concluída.
+
+**Limitações e próximos passos:** Endereços distintos no mesmo domínio compartilham a origem do navegador (incluindo `localStorage`). Antes de transformar a primeira versão em produção operacional, separar o armazenamento/serviços de testes e produção e auditar segurança. Confirmar a interface nos dois links, inclusive no celular. Após a aprovação expressa de uma versão, promover somente o catálogo homologado via PR para `main`, com validação de CI, e verificar o deploy da produção. O Acer, alterações locais e o Obsidian não foram verificados/sincronizados nesta etapa. Não foram feitos testes em dispositivo físico.
 
 ## Catálogo real · 19/12/2026
 
