@@ -131,6 +131,22 @@ jobs:
                 const previous=card.getByRole('button',{name:/Imagem anterior/});
                 assert.equal(await next.count(),1);
                 assert.equal(await previous.count(),1);
+                const sizing=await next.evaluate(el=>{
+                  const bounds=el.getBoundingClientRect();
+                  const icon=el.querySelector('svg').getBoundingClientRect();
+                  const circle=getComputedStyle(el,'::before');
+                  const art=el.closest('.product-art').getBoundingClientRect();
+                  return {buttonWidth:bounds.width,buttonHeight:bounds.height,
+                    iconWidth:icon.width,iconHeight:icon.height,
+                    inset:circle.left,buttonRight:bounds.right,artRight:art.right};
+                });
+                assert.equal(sizing.buttonWidth,44);
+                assert.equal(sizing.buttonHeight,44);
+                assert.equal(sizing.iconWidth,17);
+                assert.equal(sizing.iconHeight,17);
+                assert.equal(sizing.inset,'6px');
+                assert.ok(sizing.buttonRight<=sizing.artRight+1);
+                console.log('SETAS DIMENSIONADAS',JSON.stringify({viewport,sizing}));
                 const img=card.locator('.product-art img');
                 assert.match(await img.getAttribute('src'),/1177\.webp$/);
                 await next.click();
