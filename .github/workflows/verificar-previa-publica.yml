@@ -121,9 +121,10 @@ jobs:
                 const page=await browser.newPage({viewport,reducedMotion:'reduce'});
                 const errors=[];
                 page.on('pageerror',error=>errors.push(error.message));
-                await page.goto('https://lukadans.github.io/Wella_Flow/?catalogo=real&gallery=check',{waitUntil:'domcontentloaded'});
+                await page.goto('https://lukadans.github.io/Wella_Flow/?catalogo=real&sku=1177',{waitUntil:'domcontentloaded'});
                 const search=page.getByRole('searchbox',{name:'Buscar produto'});
-                await search.fill('1177');
+                await search.waitFor({state:'visible',timeout:20000});
+                assert.equal(await search.inputValue(),'1177');
                 const card=page.locator('.product[data-sku="1177"]');
                 await card.waitFor({state:'visible',timeout:20000});
                 const next=card.getByRole('button',{name:/Próxima imagem/});
