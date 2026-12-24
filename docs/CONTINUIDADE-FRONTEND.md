@@ -21,6 +21,14 @@
 
 **Limitações e próximos passos:** Endereços distintos no mesmo domínio compartilham a origem do navegador (incluindo `localStorage`). Antes de transformar a primeira versão em produção operacional, separar o armazenamento/serviços de testes e produção e auditar segurança. Confirmar a interface nos dois links, inclusive no celular. Após a aprovação expressa de uma versão, promover somente o catálogo homologado via PR para `main`, com validação de CI, e verificar o deploy da produção. O Acer, alterações locais e o Obsidian não foram verificados/sincronizados nesta etapa. Não foram feitos testes em dispositivo físico.
 
+## Galeria de imagens dos cards · 24/12/2026
+
+- **Escopo:** somente `docs/testes/index.html` em `testes/frontend`. Navegação por setas e contador no card quando existirem duas ou mais imagens validadas, sem controles sem função em cards de imagem única.
+- **Inventário confirmado no repositório:** 195 SKUs com 196 arquivos de imagem; apenas o SKU **1177** (Oil Reflections - Óleo Capilar 100ml) tem `1177.webp` e `1177-banner.webp`. Não inventar outras artes nem usar repetição da mesma foto.
+- **Implementação:** commit [`8aea072e`](https://github.com/lukadans/Wella_Flow/commit/8aea072e3809105e6b6e0c2420c183bc272b63c0); link direto por `?catalogo=real&sku=1177`, commit [`e82256e6`](https://github.com/lukadans/Wella_Flow/commit/e82256e69d5881c57aeb8d190c1b91e7696295ed). Os outros produtos continuam com foto única e sem setas.
+- **Validação:** [deploy `e82256e6`](https://github.com/lukadans/Wella_Flow/actions/runs/51678579176) `success`; [teste Chromium desktop e mobile](https://github.com/lukadans/Wella_Flow/actions/runs/51678602460) executado após o deploy com acesso direto via SKU, navegação entre as duas artes e ausência de setas em produtos de foto única. Não validado em aparelho físico nem aprovado visualmente pelo responsável.
+- **Ambientes:** a `main` e `/producao/` não receberam o catálogo nem a galeria. O próximo lote de artes deve seguir a validação por SKU antes de entrar nesse componente.
+
 ## Catálogo real · 19/12/2026
 
 - [Homologação com catálogo real](https://lukadans.github.io/Wella_Flow/?catalogo=real) abre automaticamente os 195 SKUs mapeados com nomes, marcas, tipos, linhas, tamanhos, identificadores públicos e URLs de fotos oficiais da coleta. A fonte `docs/testes/catalogo-publico.js` contém apenas referências públicas dos produtos e valores do site na coleta, sem preços, códigos, linhas ou vínculos comerciais do salão. Não representa estoque ou preço atual. O acervo de artes finais permanece pendente.
