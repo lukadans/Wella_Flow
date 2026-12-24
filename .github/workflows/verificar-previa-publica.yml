@@ -10,6 +10,28 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
+      - name: Conferir URLs e origem dos ambientes publicados
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='https://lukadans.github.io/Wella_Flow'
+          for attempt in $(seq 1 12); do
+            q="?verificacao=${GITHUB_RUN_ID}-$attempt"
+            if curl -fLsS --max-time 20 -o /tmp/wella-teste.json "$base/_ambiente.json$q" && \
+               curl -fLsS --max-time 20 -o /tmp/wella-producao.json "$base/producao/_ambiente.json$q" && \
+               curl -fLsS --max-time 20 -o /tmp/wella-producao.html "$base/producao/$q"; then
+              if jq -e '.ambiente == "homologacao" and .branch == "testes/frontend" and (.commit | length == 40)' /tmp/wella-teste.json >/dev/null && \
+                 jq -e '.ambiente == "producao" and .branch == "main" and (.commit | length == 40)' /tmp/wella-producao.json >/dev/null; then
+                echo "TESTE: $(cat /tmp/wella-teste.json)"
+                echo "PRODUCAO: $(cat /tmp/wella-producao.json)"
+                echo 'DOIS ENDERECOS: HTTP 200 E FONTES DISTINTAS'
+                exit 0
+              fi
+            fi
+            sleep 6
+          done
+          echo 'Falhou a verificacao publica dos ambientes' >&2
+          exit 1
       - uses: actions/checkout@v4
       - name: Comparar HTML publico com homologacao
         shell: bash
