@@ -134,6 +134,19 @@ jobs:
                   await page.getByRole('button',{name:'Ver próximos tipos'}).click();
                   await page.waitForFunction(()=>document.querySelector('.wella-type-carousel .filters')?.scrollLeft>5);
                 }
+                const categoryArrow=page.getByRole('button',{name:'Ver próximos tipos'});
+                const categoryStyle=await categoryArrow.evaluate(el=>{
+                  const box=el.getBoundingClientRect();
+                  const background=getComputedStyle(el,'::before');
+                  const icon=el.querySelector('svg').getBoundingClientRect();
+                  return {width:box.width,height:box.height,visibleBg:background.backgroundColor,inside:background.left,iconWidth:icon.width};
+                });
+                assert.equal(categoryStyle.width,44);
+                assert.equal(categoryStyle.height,44);
+                assert.equal(categoryStyle.inside,'7px');
+                assert.equal(categoryStyle.iconWidth,20);
+                assert.match(categoryStyle.visibleBg,/20, 29, 40, 0\\.32/);
+                console.log('FUNDO SUTIL DAS CATEGORIAS',JSON.stringify({viewport,categoryStyle}));
                 const conditioner=page.getByRole('button',{name:'Condicionador',exact:true});
                 assert.equal(await conditioner.count(),1);
                 await conditioner.click();
@@ -167,13 +180,13 @@ jobs:
                   const art=el.closest('.product-art').getBoundingClientRect();
                   return {buttonWidth:bounds.width,buttonHeight:bounds.height,
                     iconWidth:icon.width,iconHeight:icon.height,
-                    inset:circle.left,buttonRight:bounds.right,artRight:art.right};
+                    backgroundDisplay:circle.display,buttonRight:bounds.right,artRight:art.right};
                 });
                 assert.equal(sizing.buttonWidth,44);
                 assert.equal(sizing.buttonHeight,44);
-                assert.equal(sizing.iconWidth,19);
-                assert.equal(sizing.iconHeight,19);
-                assert.equal(sizing.inset,'4px');
+                assert.equal(sizing.iconWidth,22);
+                assert.equal(sizing.iconHeight,22);
+                assert.equal(sizing.backgroundDisplay,'none');
                 assert.ok(sizing.buttonRight<=sizing.artRight+1);
                 console.log('SETAS DIMENSIONADAS',JSON.stringify({viewport,sizing}));
                 const img=card.locator('.product-art img');
