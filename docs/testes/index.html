@@ -1691,21 +1691,21 @@ body.wella-auth-locked .mobile-order-rail-preview{display:none!important}
 </style>
 
 <style id="wella-type-filter-carousel">
-/* Mantem os filtros existentes e apresenta uma faixa horizontal navegavel. */
-.wella-type-carousel{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:6px;min-width:0;width:100%}
+/* Faixa de categorias: uma linha, rolagem livre, setas sem moldura em todas as telas. */
+.wella-type-carousel{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px;min-width:0;width:100%}
 .wella-type-carousel .filters{display:flex;flex-wrap:nowrap;min-width:0;width:100%;overflow-x:auto;overflow-y:hidden;gap:8px;padding:4px 0;scroll-behavior:smooth;scroll-snap-type:x proximity;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .wella-type-carousel .filters::-webkit-scrollbar{display:none}
 .wella-type-carousel .filters button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
-.wella-type-carousel-arrow{display:grid;place-items:center;width:40px;height:44px;padding:0;border:1px solid rgba(243,229,201,.45);border-radius:12px;background:rgba(20,29,40,.85);color:#f3e5c9;cursor:pointer;transition:background-color .16s ease,border-color .16s ease;-webkit-tap-highlight-color:transparent}
-.wella-type-carousel-arrow svg{display:block;width:19px;height:19px;pointer-events:none}
-.wella-type-carousel-arrow:hover{border-color:#f3e5c9;background:#293647}
-.wella-type-carousel-arrow:focus-visible,.wella-type-carousel .filters:focus-visible{outline:2px solid #f3e5c9;outline-offset:2px}
-@media(max-width:600px){.wella-type-carousel{grid-template-columns:36px minmax(0,1fr) 36px;gap:4px}.wella-type-carousel-arrow{width:36px;height:44px}}
-@media(prefers-reduced-motion:reduce){.wella-type-carousel .filters{scroll-behavior:auto}.wella-type-carousel-arrow{transition:none}}
-/* Segunda revisao das setas das imagens: formato discreto, contorno legivel. */
-.product-art .wella-gallery-arrow::before{inset:4px;border-radius:12px;border:1px solid rgba(243,229,201,.86);background:rgba(12,22,35,.90);box-shadow:0 3px 12px rgba(0,0,0,.34)}
-.product-art .wella-gallery-arrow svg{width:19px;height:19px}
-.product-art .wella-gallery-arrow:hover::before{background:#344456;border-color:#fff4d7}
+.wella-type-carousel-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#f3e5c9;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wella-type-carousel-arrow svg{display:block;width:22px;height:22px;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+.wella-type-carousel-arrow:hover{color:#fff6df;background:transparent}
+.wella-type-carousel-arrow:focus-visible,.wella-type-carousel .filters:focus-visible{outline:2px solid #f3e5c9;outline-offset:0}
+@media(prefers-reduced-motion:reduce){.wella-type-carousel .filters{scroll-behavior:auto}}
+/* Galeria de imagens: somente os chevrons, sem placa ou circulo; toque permanece 44x44 px. */
+.product-art .wella-gallery-arrow{background:transparent;border:0;box-shadow:none}
+.product-art .wella-gallery-arrow::before{display:none;content:none}
+.product-art .wella-gallery-arrow svg{width:22px;height:22px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.92))}
+.product-art .wella-gallery-arrow:hover{color:#fff6df;background:transparent}
 </style>
 </head>
 <style id="wella-cart-compact-items">
