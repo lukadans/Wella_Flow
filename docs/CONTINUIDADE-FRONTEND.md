@@ -1,5 +1,13 @@
 # Wella Flow · Homologação do frontend
 
+## Carrossel dos filtros e setas da galeria · 25/12/2026
+
+- **Ambiente:** somente homologação, branch `testes/frontend`. A `main` e `/producao/` não foram alteradas.
+- **Implementação:** [`e1c5dfa`](https://github.com/lukadans/Wella_Flow/commit/e1c5dfa796942d3ef721fac3140fe4e6abd42256) em `docs/testes/index.html`. A faixa dos tipos (Todos, Coloração, Condicionador e demais tipos reais) deixou de quebrar em várias linhas e passou a rolar horizontalmente: botões anterior/próximo, rolagem nativa por gesto no celular, teclado e itens sem quebra de linha. Os filtros originais e o estado `aria-pressed` foram preservados. As setas da galeria do card receberam contorno mais visível, formato com cantos arredondados e ícone 19 × 19 px; a área clicável continua 44 × 44 px. Imagens, dados dos produtos, toolbar e lógica do carrinho não foram alterados.
+- **Testes:** [`bb8ac395`](https://github.com/lukadans/Wella_Flow/commit/bb8ac3959af0966a3ce86e7d028ec8c3b04e4f8e) atualizou `.github/workflows/verificar-previa-publica.yml` para verificar carrossel, navegação horizontal quando houver transbordamento, seleção real de Condicionador e retorno a Todos, dimensões das setas e avanço/retorno das imagens do SKU 1177. [Verificação publicada #51811239360](https://github.com/lukadans/Wella_Flow/actions/runs/51811239360): **success**; verificações adicionais [#51811239396](https://github.com/lukadans/Wella_Flow/actions/runs/51811239396): **success**. Deploy do HTML [#51811164209](https://github.com/lukadans/Wella_Flow/actions/runs/51811164209): **success**.
+- **Link para avaliação:** https://lukadans.github.io/Wella_Flow/?catalogo=real&sku=1177 — o SKU 1177 possui duas imagens; os demais permanecem com uma, sem setas de galeria.
+- **Pendente:** aprovação estética dos dois conjuntos de setas, validação por toque em aparelho físico, conferência visual das categorias na largura real do dispositivo. Não houve verificação do Acer ou Obsidian.
+
 ## Publicação de homologação e produção · 24/12/2026
 
 **Correção aplicada ao fluxo**, sem promoção de código do catálogo para `main`. O catálogo de testes continua na raiz do GitHub Pages; um segundo caminho está reservado para a versão aprovada da `main`. Ambos são publicados como **diretórios separados dentro do mesmo site GitHub Pages**, não como domínios nem backends independentes.
