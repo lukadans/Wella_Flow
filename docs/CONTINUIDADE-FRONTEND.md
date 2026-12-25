@@ -1,5 +1,13 @@
 # Wella Flow · Homologação do frontend
 
+## Setas por contexto · 25/12/2026
+
+- **Pedido visual:** a galeria de imagens dos produtos usa apenas as setas, sem placa/fundo atrás. Na faixa horizontal de categorias, as setas preservam o fundo, mas reduzido e translúcido (30 × 30 px dentro de uma área clicável de 44 × 44 px); ambas as decisões valem em desktop e mobile.
+- **Implementação (somente homologação):** [`480ea371`](https://github.com/lukadans/Wella_Flow/commit/480ea37136cec7057db46744d533feb4174c4e52) retirou as placas das setas em ambos os locais; [`0443aa05`](https://github.com/lukadans/Wella_Flow/commit/0443aa0596524314e409863213263f154eb4ea7b) restaurou um fundo **somente** nas setas das categorias, com opacidade menor e raio discreto. Mudança limitada ao CSS em `docs/testes/index.html`; fluxo, produtos, filtros e dados preservados.
+- **Verificações:** [`32322ba7`](https://github.com/lukadans/Wella_Flow/commit/32322ba785400faf577187ac51530dc18f748b14) atualizou o teste da faixa e da galeria; [`3c0e88a6`](https://github.com/lukadans/Wella_Flow/commit/3c0e88a60f76c0d5541f237620c41c2f52e85c31) corrigiu uma expressão regular do teste. A execução [#51811608266](https://github.com/lukadans/Wella_Flow/actions/runs/51811608266) falhou na comparação do HTML público enquanto o deploy ainda estava em andamento, antes de executar o teste visual. Não deve ser interpretada como falha de CSS nem aprovação da alteração.
+- **Pendências:** confirmar implantação do HTML modificado, concluir os testes em desktop/mobile simulados, testar em dispositivo físico e obter aprovação estética. `main` e produção não alteradas. Acer e Obsidian não verificados nesta sessão.
+
+
 ## Carrossel dos filtros e setas da galeria · 25/12/2026
 
 - **Ambiente:** somente homologação, branch `testes/frontend`. A `main` e `/producao/` não foram alteradas.
