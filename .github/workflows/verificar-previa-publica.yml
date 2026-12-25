@@ -199,9 +199,21 @@ jobs:
                 await search.fill('1189');
                 const one=page.locator('.product[data-sku="1189"]');
                 await one.waitFor({state:'visible',timeout:20000});
-                assert.equal(await one.locator('.wella-gallery-arrow').count(),0);
+                const arrows=one.locator('.wella-gallery-arrow');
+                assert.equal(await arrows.count(),2);
+                assert.equal(await arrows.filter({has:page.locator('svg')}).count(),2);
+                assert.equal(await arrows.first().isDisabled(),true);
+                assert.equal(await arrows.last().isDisabled(),true);
+                assert.equal((await one.locator('.wella-gallery-count').textContent()).trim(),'1 / 1');
+                const singlePhoto=await one.locator('.product-art img').getAttribute('src');
+                await one.locator('.wella-gallery-arrow').last().evaluate(el=>el.click());
+                assert.equal(await one.locator('.product-art img').getAttribute('src'),singlePhoto);
+                await search.fill('');
+                await page.waitForFunction(()=>document.querySelectorAll('.product-grid .product').length>=20);
+                const galleries=await page.locator('.product-grid .product').count();
+                assert.equal(await page.locator('.product-grid .product .wella-gallery-arrow').count(),galleries*2);
                 assert.deepEqual(errors,[]);
-                console.log('GALERIA OK',JSON.stringify({viewport,sku_com_duas_imagens:'1177',sku_imagem_unica:'1189',erros:errors.length}));
+                console.log('GALERIA OK',JSON.stringify({viewport,sku_com_duas_imagens:'1177',sku_imagem_unica:'1189',total_cards:galleries,arrows_in_every_card:true,erros:errors.length}));
                 await page.close();
               }
             }finally{await browser.close()}
