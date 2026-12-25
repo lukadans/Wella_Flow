@@ -125,6 +125,23 @@ jobs:
                 const search=page.getByRole('searchbox',{name:'Buscar produto'});
                 await search.waitFor({state:'visible',timeout:20000});
                 assert.equal(await search.inputValue(),'1177');
+                const types=page.locator('.wella-type-carousel .filters');
+                await types.waitFor({state:'visible',timeout:20000});
+                const typeLayout=await types.evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,wrap:getComputedStyle(el).flexWrap,count:el.querySelectorAll('button').length}));
+                assert.equal(typeLayout.wrap,'nowrap');
+                assert.ok(typeLayout.count>=3);
+                if(typeLayout.scrollWidth>typeLayout.width+5){
+                  await page.getByRole('button',{name:'Ver próximos tipos'}).click();
+                  await page.waitForFunction(()=>document.querySelector('.wella-type-carousel .filters')?.scrollLeft>5);
+                }
+                const conditioner=page.getByRole('button',{name:'Condicionador',exact:true});
+                assert.equal(await conditioner.count(),1);
+                await conditioner.click();
+                assert.equal(await conditioner.getAttribute('aria-pressed'),'true');
+                const allTypes=page.getByRole('button',{name:'Todos',exact:true});
+                await allTypes.click();
+                assert.equal(await allTypes.getAttribute('aria-pressed'),'true');
+                console.log('FILTROS EM CARROSSEL',JSON.stringify({viewport,typeLayout}));
                 const card=page.locator('.product[data-sku="1177"]');
                 await card.waitFor({state:'visible',timeout:20000});
                 const cardStyle=()=>card.evaluate(el=>{
@@ -154,9 +171,9 @@ jobs:
                 });
                 assert.equal(sizing.buttonWidth,44);
                 assert.equal(sizing.buttonHeight,44);
-                assert.equal(sizing.iconWidth,17);
-                assert.equal(sizing.iconHeight,17);
-                assert.equal(sizing.inset,'6px');
+                assert.equal(sizing.iconWidth,19);
+                assert.equal(sizing.iconHeight,19);
+                assert.equal(sizing.inset,'4px');
                 assert.ok(sizing.buttonRight<=sizing.artRight+1);
                 console.log('SETAS DIMENSIONADAS',JSON.stringify({viewport,sizing}));
                 const img=card.locator('.product-art img');
