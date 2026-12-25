@@ -1,5 +1,14 @@
 # Wella Flow · Homologação do frontend
 
+## Correção da visibilidade das setas · 25/12/2026
+
+- **Relato:** responsável não percebeu a atualização das setas nos outros cards após a publicação de homologação.
+- **Diagnóstico:** a implementação anterior existia e o HTML público correspondia ao commit `8d9145c8` segundo o workflow #51812411875; porém os cards com imagem única usavam setas desabilitadas com opacidade de 0,48, o que poderia deixá-las pouco perceptíveis. Não há evidência de falha de deploy naquela execução. O usuário também havia relatado necessidade de atualizar a página para visualizar mudanças anteriores.
+- **Correção pontual:** commit [`aa5ca45`](https://github.com/lukadans/Wella_Flow/commit/aa5ca4506d4216d254798bd8528bfa23d29916a6), arquivo `docs/testes/index.html`, aumento da opacidade de 0,48 para 0,82 nas setas desabilitadas. Mantidos botões em todos os cards, setas sem fundo, imagens e regras de navegação inalteradas; as setas dos SKUs com uma única arte continuam desabilitadas.
+- **Publicação:** workflow de homologação [#51813076773](https://github.com/lukadans/Wella_Flow/actions/runs/51813076773) iniciado. Conferir conclusão e correspondência do SHA público antes de chamar a revisão de validada.
+- **Produção:** `main` permanece sem catálogo; não foi atualizado nem promovido todo o conjunto de alterações da branch de testes. A primeira liberação do catálogo requer revisão isolada de escopo e segurança.
+- **Próximo passo:** conferir visualmente o SKU 1189 (uma imagem) e o SKU 1177 (duas imagens) no mesmo endereço de homologação em celular e computador, após confirmar o deploy.
+
 ## Setas nos 195 cards e avaliação de promoção · 25/12/2026
 
 - **Pedido:** exibir as setas em todos os cards, preservando o visual sem fundo já aprovado. O responsável também autorizou levar **esta alteração** à produção, não autorizou promover automaticamente todos os experimentos.
