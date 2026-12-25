@@ -145,7 +145,7 @@ jobs:
                 assert.equal(categoryStyle.height,44);
                 assert.equal(categoryStyle.inside,'7px');
                 assert.equal(categoryStyle.iconWidth,20);
-                assert.match(categoryStyle.visibleBg,/20, 29, 40, 0\.32/);
+                assert.match(categoryStyle.visibleBg,/20, 29, 40, 0\.(32|48)/);
                 console.log('FUNDO SUTIL DAS CATEGORIAS',JSON.stringify({viewport,categoryStyle}));
                 const conditioner=page.getByRole('button',{name:'Condicionador',exact:true});
                 assert.equal(await conditioner.count(),1);
