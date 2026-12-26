@@ -1,5 +1,19 @@
 # Wella Flow · Homologação do frontend
 
+## Planejamento das imagens dos cards · 26/12/2026
+
+Os 195 SKUs presentes em `docs/testes/catalogo-publico.js` na revisão `bb7e23a` são apenas os produtos já catalogados. O catálogo continua em expansão. O total final de produtos e imagens permanece em aberto.
+
+Proposta de sequência para a galeria de cada SKU, em revisão visual:
+
+1. **01 — Produto.** Usar a embalagem real recortada, inteira, com sombra para dar destaque e fundo de cor harmonizada com a linha.
+2. **02 — Princípios ativos.** Reutilizar a imagem 01, mantendo produto, escala, posição, sombra e fundo. Traçar linhas que saem do produto e levam aos nomes dos ativos confirmados em fonte oficial para aquela formulação.
+3. **03 — Benefícios e indicações.** Mostrar o que o produto oferece e para quem ou para qual necessidade é indicado. Validar as informações em fonte oficial. Composição visual a definir.
+
+A numeração indica a ordem no card. Preservar o recorte transparente como arquivo-mestre e as artes anteriores com seus vínculos por SKU. A arte comercial separada e o modo de uso ficam fora desta proposta de galeria.
+
+Atualização apenas documental em `docs/CONTINUIDADE-FRONTEND.md`. A conferência do catálogo e da galeria em `docs/testes/index.html` descreve o estado anterior à implementação. Próximo passo sugerido: validar a capa 01 com um SKU do lote aprovado antes de derivar a 02 e definir o layout da 03. Sem aprovação visual ou produção em lote nesta etapa.
+
 ## Correção da visibilidade das setas · 25/12/2026
 
 - **Relato:** responsável não percebeu a atualização das setas nos outros cards após a publicação de homologação.
