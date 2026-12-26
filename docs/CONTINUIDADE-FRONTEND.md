@@ -1,10 +1,15 @@
 # Wella Flow · Homologação do frontend
 
-## Planejamento das imagens dos cards · 26/12/2026
+## Imagens dos cards
+
+**Retomada · 26/12/2026 · homologação `testes/frontend`**  
+Etapa atual: revisar o mestre e propor a capa 01. Piloto sugerido: Fusion, lote 01A, SKU 410, máscara 150 ml. Comparar a foto de origem com o recorte, especialmente tampa e base. Testar sombra, fundo da linha e espaço lateral para os ativos. A composição nova ainda aguarda avaliação de Lucas. Se houver registro mais recente na ficha, retomar por ele.
+
+### Padrão vigente
 
 Os 195 SKUs presentes em `docs/testes/catalogo-publico.js` na revisão `bb7e23a` são apenas os produtos já catalogados. O catálogo continua em expansão. O total final de produtos e imagens permanece em aberto.
 
-Proposta de sequência para a galeria de cada SKU, em revisão visual:
+Sequência definida para a galeria. A aprovação visual é feita por versão e SKU.
 
 1. **01 — Produto.** Usar a embalagem real recortada, inteira, com sombra para dar destaque e fundo de cor harmonizada com a linha.
 2. **02 — Princípios ativos.** Reutilizar a imagem 01, mantendo produto, escala, posição, sombra e fundo. Traçar linhas que saem do produto e levam aos nomes dos ativos confirmados em fonte oficial para aquela formulação.
@@ -12,7 +17,22 @@ Proposta de sequência para a galeria de cada SKU, em revisão visual:
 
 A numeração indica a ordem no card. Preservar o recorte transparente como arquivo-mestre e as artes anteriores com seus vínculos por SKU. A arte comercial separada e o modo de uso ficam fora desta proposta de galeria.
 
-Atualização apenas documental em `docs/CONTINUIDADE-FRONTEND.md`. A conferência do catálogo e da galeria em `docs/testes/index.html` descreve o estado anterior à implementação. Próximo passo sugerido: validar a capa 01 com um SKU do lote aprovado antes de derivar a 02 e definir o layout da 03. Sem aprovação visual ou produção em lote nesta etapa.
+
+### Como continuar sem repetir trabalho
+
+1. **Abrir.** Confirmar branch e SHA, ler este trecho e consultar a ficha no painel privado `Wella-Flow-Producao.html`. Antes de mudar de navegador, arquivo ou aparelho, exportar o JSON de progresso. Importar o último backup disponível no destino e verificar a ficha. O painel é local. Se o estado privado estiver inacessível, informar a lacuna e preservar o último registro conhecido.
+2. **Identificar.** Filtrar por linha, lote e SKU. Cruzar EAN, nome, volume, tonalidade e embalagem com a origem. Preservar os vínculos comerciais no ambiente privado. Se houver divergência, marcar Corrigir e registrar a evidência. Conferência no salão, identificação e aprovação visual são decisões separadas.
+3. **Produzir.** Guardar originais intactos. Na pasta de trabalho do SKU usar, por exemplo, `410-mestre-v01.png`, `410-01-capa-v01.webp`, `410-02-ativos-v01.webp` e `410-03-beneficios-v01.webp` para o mestre e as cópias de exibição. Incrementar a versão ao revisar. Preservar os editáveis. Registrar na ficha qual versão da 01 originou a 02 e conferir a 02 novamente se a capa mudar. Sem fonte oficial para uma afirmação, mantê-la pendente.
+4. **Validar.** Conferir recorte em fundo claro e escuro, cor da embalagem, legibilidade e cortes no tamanho do card em celular e computador. Validar com Lucas o piloto da linha antes de ampliar o lote. Marcar Aprovado apenas com confirmação da versão. Separar aprovação da arte, teste em homologação e publicação. Alterar produção ou main só com autorização.
+5. **Encerrar ou interromper.** Salvar a ficha e exportar o JSON privado. Em Ajustes e referências, registrar `data | etapa e versão | arquivo | fonte | decisão de Lucas | teste e resultado | pendência | próxima ação`. Atualizar a retomada acima após cada etapa relevante, citando commit e evidência quando houver. Em Obsidian, se disponível, referenciar a retomada e o último backup privado. Nunca publicar backups privados no GitHub.
+
+### Acervo e histórico
+
+- Base conferida em `e0a0ac2` com `docs/testes/catalogo-publico.js` e `docs/testes/index.html`. Os pacotes de 20/12 e o painel cobrem os mesmos 195 SKUs em 22 linhas e 64 lotes. A fila principal reúne 36 vínculos e a automática 159, sem sobreposição. Não presumir aprovação de imagens pela fila. Reconciliar novos SKUs por identificador antes de atualizar a base privada.
+- Preservar os ZIPs e suas instruções como histórico. No padrão antigo, 01 é candidato a mestre, 02 é referência para a nova 01, 03 fornece material para revisar na 02 e 04 para revisar na 03. Arquivar 05 fora da galeria. As capas antigas 410, 1177 e 149 não aprovam versões novas. A única imagem extra configurada na galeria pública desta revisão é o banner 1177.
+- Alertas do acervo privado a reconferir antes de usar: 411, perda da base branca. 722, frasco incompleto. 1235, origem identificada como condicionador 1236 em vez do shampoo. Esses alertas históricos não comprovam defeito na versão publicada.
+- Auditoria: correspondência de SKU, EAN, nome, linha, tamanho e tonalidade entre catálogo, painel e manifestos. Conferidos os hashes dos 411 arquivos declarados nos dois lotes. A inspeção visual individual permanece pendente.
+- Painel privado atualizado no mesmo arquivo. Testes Chromium a 1366 e 390 px: tarefa do lote, alteração de ficha, recarga, exportação e importação, conversão de registro antigo e busca de alerta. Sem alteração na interface do catálogo ou nas imagens. Os registros abaixo são históricos.
 
 ## Correção da visibilidade das setas · 25/12/2026
 
