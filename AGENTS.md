@@ -1,6 +1,6 @@
 # AGENTS.md — Wella Flow
 
-Revisão: 2026-12-11 — inclui separação de ambientes.
+Revisão: 2026-12-26 — inclui retomada das imagens dos cards.
 
 Estas instruções orientam agentes de desenvolvimento (ChatGPT, Codex e outros colaboradores autorizados) neste repositório. Leia também README.md e CONTRIBUTING.md, além de instruções específicas do diretório em que trabalhar. O responsável pelo projeto decide prioridades, escopo e aprova mudanças relevantes.
 
@@ -19,6 +19,10 @@ Estas instruções orientam agentes de desenvolvimento (ChatGPT, Codex e outros 
 - Obsidian: conhecimento, planejamento e decisões, quando disponível. Não presuma que suas notas estejam sincronizadas com GitHub, ChatGPT ou Codex. Registre decisões técnicas relevantes em documentação versionada ou na issue/PR, sem duplicar conteúdo desnecessariamente.
 - ChatGPT, Codex e demais agentes podem analisar, implementar ou revisar conforme suas ferramentas e a tarefa. Nenhum deve pressupor acesso às conversas, arquivos ou alterações locais de outro.
 - Se houver divergência entre documentação, código e histórico, indique a evidência e resolva a divergência com o responsável quando necessário. Não invente decisões nem declare acessos não verificados.
+
+### Imagens dos cards
+
+Na branch `testes/frontend`, iniciar e encerrar cada etapa pelo [registro de imagens dos cards](docs/CONTINUIDADE-FRONTEND.md#imagens-dos-cards). Usar a ordem vigente de três imagens e manter o mestre transparente separado. A numeração antiga de cinco artes pertence ao histórico. Conferir a ficha privada e a versão do SKU antes de retomar. Não inferir aprovação nem catálogo final a partir do lote existente. Manter o painel e os backups de progresso privados. Em tarefas de imagens, preservar a interface do catálogo.
 
 ## 3. Antes de iniciar qualquer alteração
 
