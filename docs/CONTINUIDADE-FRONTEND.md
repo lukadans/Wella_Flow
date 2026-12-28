@@ -2,8 +2,8 @@
 
 ## Imagens dos cards
 
-**Retomada · 26/12/2026 · homologação `testes/frontend`**  
-Etapa atual: revisar o mestre e propor a capa 01. Piloto sugerido: Fusion, lote 01A, SKU 410, máscara 150 ml. Comparar a foto de origem com o recorte, especialmente tampa e base. Testar sombra, fundo da linha e espaço lateral para os ativos. A composição nova ainda aguarda avaliação de Lucas. Se houver registro mais recente na ficha, retomar por ele.
+**Retomada · 28/12/2026 · homologação `testes/frontend` · base `7a22c88`**  
+Fusion, lote 01A, SKU 410, máscara 150 ml. Capa 01 v01 em revisão. Conferidos o SKU e o EAN do manifesto com o catálogo, a foto de origem e o recorte 01.png do lote de 36. Tampa e base inteiras. Prévia privada desta conversa em 5:6, fundo nude rosado e sombra curta à direita. A geração reinterpretou detalhes do rótulo. Preservar o mestre original e recompor com o recorte intacto antes da entrega final. Nenhuma mudança no catálogo. Pendente: Lucas avaliar cor, sombra e escala, depois validar no card em celular e computador antes de derivar a 02. Sem aprovação em lote. Consultar a ficha privada e eventuais registros mais recentes.
 
 ### Padrão vigente
 
