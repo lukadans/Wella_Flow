@@ -1,10 +1,16 @@
 # Wella Flow
 
+Catálogo interno de pedidos para profissionais de salão, com coleta Wella/VTEX em Python e frontend de homologação existente. **Antes de continuar qualquer tarefa, abra o [contexto vigente e plano de limpeza](docs/CONTINUIDADE-FRONTEND.md)** na branch `testes/frontend`. Esse arquivo identifica as fontes de dados, a versão, decisões e pendências; o README detalha o ambiente Python.
+
+- [Homologação (195 SKUs já catalogados)](https://lukadans.github.io/Wella_Flow/?catalogo=real) e [visualização móvel](https://lukadans.github.io/Wella_Flow/visualizacao-celular.html?catalogo=real). Não representam o catálogo final nem preço comercial.
+- `docs/testes/index.html`: frontend | `docs/testes/catalogo-publico.js`: referência pública | `docs/testes/imagens/`: galeria por SKU.
+- O roteiro antigo em `docs/testes/README.md` descreve o modo de demonstração (`?catalogo=demo`), não a interface real por padrão. A base comercial permanece privada.
+
 ## Trabalhar de qualquer lugar
 
 [Abrir no GitHub Codespaces](https://codespaces.new/lukadans/Wella_Flow)
 
-Crie um Codespace na branch `main`. O container instala Python, Git e as
+Para trabalhar com o frontend, selecione a branch `testes/frontend` ou uma tarefa existente baseada nela. Use `main` apenas como referência estável, sem desenvolver diretamente nessa branch. Crie um Codespace somente quando necessário. O container instala Python, Git e as
 dependencias do projeto automaticamente. No terminal do navegador, execute:
 
 ```bash
@@ -18,12 +24,11 @@ nao e hospedagem de uma aplicacao em producao.
 
 Configuracao baseada na [documentacao do GitHub Codespaces](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/setting-up-your-python-project-for-codespaces).
 
-Projeto Python para extrair e tratar o catalogo Wella/VTEX. A raiz deste
-projeto e a pasta `wella`, independente dos demais projetos em `scrap`.
+O núcleo Python extrai e trata o catálogo Wella/VTEX. Execute os comandos na raiz do repositório efetivamente selecionado, não numa cópia antiga.
 
 ## Ambiente local (Windows / PowerShell)
 
-Requisito: Python 3.14. Na pasta `wella`, execute:
+Requisito: Python 3.14. Na raiz do repositório, execute:
 
 ```powershell
 .\scripts\setup.ps1
@@ -31,8 +36,8 @@ Requisito: Python 3.14. Na pasta `wella`, execute:
 ```
 
 Para selecionar um Python especifico, use `-Python C:\caminho\python.exe`.
-No PyCharm, configure o interpretador `wella\.venv\Scripts\python.exe`
-e o diretorio de trabalho como a pasta `wella`. Nao e necessario ativar
+No PyCharm, configure o interpretador `.venv\Scripts\python.exe`
+e o diretório de trabalho como a raiz do repositório. Nao e necessario ativar
 o ambiente virtual para os comandos acima.
 
 ## Estrutura atual

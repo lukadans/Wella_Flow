@@ -1,8 +1,8 @@
 # AGENTS.md — Wella Flow
 
-Revisão: 2026-12-26 — inclui retomada das imagens dos cards.
+Revisão: 2026-12-31 — contexto vigente centralizado na homologação.
 
-Estas instruções orientam agentes de desenvolvimento (ChatGPT, Codex e outros colaboradores autorizados) neste repositório. Leia também README.md e CONTRIBUTING.md, além de instruções específicas do diretório em que trabalhar. O responsável pelo projeto decide prioridades, escopo e aprova mudanças relevantes.
+Estas instruções orientam agentes de desenvolvimento (ChatGPT, Codex e outros colaboradores autorizados) neste repositório. Antes de retomar o Wella Flow, leia o [contexto vigente e plano de limpeza](docs/CONTINUIDADE-FRONTEND.md) em `testes/frontend`. Consulte README.md e CONTRIBUTING.md para ambiente e colaboração e instruções específicas do diretório em que trabalhar. Os registros antigos vinculados no contexto são históricos, não tarefas a repetir. O responsável pelo projeto decide prioridades, escopo e aprova mudanças relevantes.
 
 ## 1. Identidade e limites do projeto
 
@@ -15,7 +15,7 @@ Estas instruções orientam agentes de desenvolvimento (ChatGPT, Codex e outros 
 ## 2. Fontes de verdade e colaboração
 
 - GitHub (lukadans/Wella_Flow): código compartilhado, histórico, branches, issues e pull requests.
-- README.md: estrutura e comandos de ambiente. CONTRIBUTING.md: processo de colaboração. AGENTS.md: regras para agentes.
+- `docs/CONTINUIDADE-FRONTEND.md`: referência única de decisões vigentes, estado verificável, pendências e próximo passo. README.md: estrutura e comandos de ambiente. CONTRIBUTING.md: processo de colaboração. AGENTS.md: regras estáveis para agentes. Não duplicar a cronologia em todos esses documentos.
 - Obsidian: conhecimento, planejamento e decisões, quando disponível. Não presuma que suas notas estejam sincronizadas com GitHub, ChatGPT ou Codex. Registre decisões técnicas relevantes em documentação versionada ou na issue/PR, sem duplicar conteúdo desnecessariamente.
 - ChatGPT, Codex e demais agentes podem analisar, implementar ou revisar conforme suas ferramentas e a tarefa. Nenhum deve pressupor acesso às conversas, arquivos ou alterações locais de outro.
 - Se houver divergência entre documentação, código e histórico, indique a evidência e resolva a divergência com o responsável quando necessário. Não invente decisões nem declare acessos não verificados.
