@@ -73,4 +73,19 @@ Para cada etapa: verificar HEAD e escopo; registrar antes/depois; revisão do di
 4. **Testes e pastas:** inventariar os workflows `checks.yml`, `frontend-preview.yml`, `verificar-catalogo-real.yml` e `verificar-previa-publica.yml`; mapear cada teste a seu risco. O coletor e o benchmark Python são utilizados, assim como a moldura de celular. Não eliminar cobertura só porque existe mais de um teste. Retirar somente testes/protótipos substituídos após comparação e verificar Python (comandos README), busca, filtros, imagens, carrinho, pedidos sintéticos e responsividade. Nunca enviar pedido ao fornecedor em teste.
 5. **Encerramento:** comparar contagens de arquivos e SKUs, ausência de referências quebradas, resultados e limites dos testes. Atualizar este registro com o SHA e próxima ação; revisar a documentação por diretório e sincronizar Obsidian quando houver acesso autorizado, sem sobrescrever mudanças locais. O catálogo final continua em expansão. Produção exige aprovação expressa.
 
-**Próximo passo:** completar a revisão documental pendente e apresentar a relação nominal das branches com seus diffs antes de excluir qualquer branch.
+
+### Auditoria das branches — 31/12/2026
+
+**Aprovadas para exclusão nominal por Lucas; pendente execução:**
+
+| Branch | SHA antes da exclusão (referência para recuperação) | Motivo |
+| --- | --- | --- |
+| `codex/teste-escrita-20261120` | `2427a0f369f71ba6de05b7a1e5765f1486017c64` | Somente teste de escrita. |
+| `tarefa/agents-contexto` | `5dc45d85bb6398b13d31f5b17309986776a5b881` | Já é ancestral da main; nenhum commit exclusivo da main. |
+| `feature/sidebar-skeleton-glass` | `c40e7f8362a937f4a5340cf3b24d2a0d8583d658` | Único commit exclusivo da homologação altera o AGENTS.md antigo. |
+
+Antes de excluir, verificar SHAs atuais e PRs abertos novamente; para commits exclusivos, criar e verificar referência de recuperação persistente (tag), não presumir retenção de SHA órfão. O acesso de escrita a refs para exclusão estava indisponível nesta execução; as 11 branches ainda existiam. A autorização abrange apenas essas três.
+
+**Revisar sem excluir:** `feat/frontend-catalogo`, `feature/login-wella-flow`, `previa-login` (protótipos, alterações exclusivas). **Manter:** `feature/product-catalog-cards` (PR #2 aberto), `tarefa/previa-vidro-liquido` (PR #1 aberto), `tarefa/wella-frontend` (diff próprio e vínculo com cópia local do Acer). Preservar `main` e `testes/frontend`.
+
+**Próximo passo:** executar somente as três exclusões aprovadas quando houver acesso apropriado, verificando tags de recuperação e lista final; depois revisar os demais protótipos.
