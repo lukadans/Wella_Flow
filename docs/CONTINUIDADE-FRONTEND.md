@@ -29,7 +29,7 @@
 
 ## Imagens dos cards
 
-**31/12/2026 · piloto em testes/frontend sobre 5ced483** — Substitui o estado da galeria registrado na auditoria anterior. Em docs/testes/index.html, os cards públicos 410 e 1177 usam somente imagens/410-01.webp e imagens/1177-01.webp, respectivamente (600 × 720, sombra reforçada). Arte promocional retirada da galeria, arquivos antigos e banner preservados. Chromium local com catálogo público, busca por linha e capturas individuais. Em 390 px (3 sessões), fotos de 174 × 209. Em 1440 px, 348 × 417. Área preenchida em ambos. Sem teste físico, aprovação final ou promoção. Próximo passo é validar a composição com Lucas antes da 02.
+**31/12/2026 · piloto em testes/frontend sobre 5ced483** — Substitui o estado da galeria registrado na auditoria anterior. Em docs/testes/index.html, os cards públicos 410 e 1177 usam somente imagens/410-01.webp e imagens/1177-01.webp, respectivamente (600 × 720, sombra reforçada). Arte promocional retirada da galeria, arquivos antigos e banner preservados. Chromium local com catálogo público, busca por linha e capturas individuais. Em 390 px (3 sessões), fotos de 174 × 209. Em 1440 px, 348 × 417. Área preenchida em ambos. Lucas aprovou em 31/12/2026 as capas 01 dos dois SKUs nas capturas de celular e desktop do commit `b757a83`. Aprovação visual restrita ao piloto. Sem teste em aparelho físico ou autorização de produção. Próximo passo — preparar a imagem 02 com ativos e funções confirmados em fontes oficiais.
 
 
 **Retomada · 28/12/2026 · homologação `testes/frontend` · base `7a22c88`**  
