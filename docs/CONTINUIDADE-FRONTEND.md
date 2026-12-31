@@ -29,6 +29,9 @@
 
 ## Imagens dos cards
 
+**31/12/2026 · piloto em testes/frontend sobre 5ced483** — Substitui o estado da galeria registrado na auditoria anterior. Em docs/testes/index.html, os cards públicos 410 e 1177 usam somente imagens/410-01.webp e imagens/1177-01.webp, respectivamente (600 × 720, sombra reforçada). Arte promocional retirada da galeria, arquivos antigos e banner preservados. Chromium local com catálogo público, busca por linha e capturas individuais. Em 390 px (3 sessões), fotos de 174 × 209. Em 1440 px, 348 × 417. Área preenchida em ambos. Sem teste físico, aprovação final ou promoção. Próximo passo é validar a composição com Lucas antes da 02.
+
+
 **Retomada · 28/12/2026 · homologação `testes/frontend` · base `7a22c88`**  
 Fusion, lote 01A, SKU 410, máscara 150 ml. Capa 01 v01 em revisão. Conferidos o SKU e o EAN do manifesto com o catálogo, a foto de origem e o recorte 01.png do lote de 36. Tampa e base inteiras. Prévia privada desta conversa em 5:6, fundo nude rosado e sombra curta à direita. A geração reinterpretou detalhes do rótulo. Preservar o mestre original e recompor com o recorte intacto antes da entrega final. Nenhuma mudança no catálogo. Pendente: Lucas avaliar cor, sombra e escala, depois validar no card em celular e computador antes de derivar a 02. Sem aprovação em lote. Consultar a ficha privada e eventuais registros mais recentes.
 
