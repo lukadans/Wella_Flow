@@ -1713,7 +1713,11 @@ body.wella-auth-locked .mobile-order-rail-preview{display:none!important}
 .product-art .wella-gallery-arrow:disabled:focus-visible{outline:none}
 </style>
 <style>
-html .product .product-art.wella-cover{width:100%;height:auto;aspect-ratio:5/6;padding:0;border:0;overflow:hidden;position:relative}
+html .product .product-art.wella-cover{padding:0;overflow:hidden;position:relative;background:var(--cover) left center/2000% 100% no-repeat}
+/* Estende apenas o fundo lateral da capa, mantendo a altura comum da grade. */
+.product[data-sku="410"] .wella-cover{--cover:url("./imagens/410-01.webp")}
+.product[data-sku="1177"] .wella-cover{--cover:url("./imagens/1177-01.webp")}
+html .product .product-art.wella-cover::before{content:"";position:absolute;inset:0 0 0 50%;background:var(--cover) right center/4000% 100% no-repeat}
 html .product .product-art.wella-cover img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;filter:none;transform:none}
 </style></head>
 <style id="wella-cart-compact-items">

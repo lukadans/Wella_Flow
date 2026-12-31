@@ -29,6 +29,8 @@
 
 ## Imagens dos cards
 
+**31/12/2026 · correção da grade sobre 32aee94** — A aprovação das artes 410 e 1177 permanece. A altura 5:6 aplicada apenas aos pilotos esticava a fileira em grades mistas. Em docs/testes/index.html restauramos a altura compartilhada e estendemos apenas o fundo nas laterais. Teste local Chromium com busca por linha e vizinhos reais em 360, 390, 1440, 1536 e 1920 px. Alturas de foto iguais em cada fileira (155, 168, 270, 270 e 270 px, respectivamente). Rever grade em homologação antes de prosseguir com a 02. Sem teste físico ou promoção.
+
 **31/12/2026 · piloto em testes/frontend sobre 5ced483** — Substitui o estado da galeria registrado na auditoria anterior. Em docs/testes/index.html, os cards públicos 410 e 1177 usam somente imagens/410-01.webp e imagens/1177-01.webp, respectivamente (600 × 720, sombra reforçada). Arte promocional retirada da galeria, arquivos antigos e banner preservados. Chromium local com catálogo público, busca por linha e capturas individuais. Em 390 px (3 sessões), fotos de 174 × 209. Em 1440 px, 348 × 417. Área preenchida em ambos. Lucas aprovou em 31/12/2026 as capas 01 dos dois SKUs nas capturas de celular e desktop do commit `b757a83`. Aprovação visual restrita ao piloto. Sem teste em aparelho físico ou autorização de produção. Próximo passo — preparar a imagem 02 com ativos e funções confirmados em fontes oficiais.
 
 
